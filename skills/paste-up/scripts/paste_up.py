@@ -26,7 +26,8 @@ cartes.json (dans <Ludothèque>/_outils/<Jeu>/paste-up/, chemins relatifs à ce 
       "options": {"mode": "bande", "fond": "blanc"},   mode : bande / carte (carte entière) ; fond : blanc / carte
       "modeles": {                                 un modèle par disposition de carte
         "regle": {"nom": "Règle de base", "zone": [5, 25, 46, 42],     x, y, largeur, hauteur en mm sur la carte
-                  "image": "images/24.jpg",        carte type, si les cartes n'ont pas chacune la leur
+                  "zone_carte": [0, 0, 56, 87],    place du texte en mode « carte entière » (toute la carte si absente)
+                  "image": "images/24.jpg",        carte type, si les cartes n'ont pas chacune la leur (pas imprimée)
                   "police": "ff/Texte.ttf", "gras": "ff/TexteB.ttf", "taille": 10, "couleur": "#222222",
                   "align": "center", "valign": "middle", "interligne": 1.15, "fond": "#f3e6c0"}   tous facultatifs
       },
@@ -84,11 +85,11 @@ def charger(chemin):
     for nom, m in modeles.items():
         try:
             l, h = (float(v) for v in m.get("format") or d["format"])
-            x, y, zl, zh = (float(v) for v in m["zone"])
+            x, y, zl, zh = (float(v) for v in (m.get("zone_carte") or (0, 0, l, h) if o["mode"] == "carte" else m["zone"]))
             if not (0 < l <= 190 and 0 < h <= 270):
                 erreurs.append(f"modèle « {nom} » : format {l:g} × {h:g} mm impossible sur A4")
             if x < -0.01 or y < -0.01 or zl < 5 or zh < 3 or x + zl > l + 0.01 or y + zh > h + 0.01:
-                erreurs.append(f"modèle « {nom} » : zone {m['zone']} hors de la carte ({l:g} × {h:g} mm), ou trop petite")
+                erreurs.append(f"modèle « {nom} » : zone {[x, y, zl, zh]} hors de la carte ({l:g} × {h:g} mm), ou trop petite")
             m["_format"], m["_zone"] = (l, h), (x, y, zl, zh)
         except (KeyError, TypeError, ValueError):
             erreurs.append(f"modèle « {nom} » : format (mm) et zone [x, y, largeur, hauteur] attendus")
@@ -273,6 +274,16 @@ def _image_carte(d, c):
     return _fichier(d, f) if f else None
 
 
+def _image_propre(d, c):
+    """Image de cette carte-là, la seule qu'on imprime : la sienne, ou celle d'un modèle qui n'a qu'elle, ou qui porte
+    son numéro (images/30.jpg) ; None si l'image du modèle montre une autre carte."""
+    img = _image_carte(d, c)
+    if img and (c.get("image") or os.path.splitext(os.path.basename(img))[0] == c["id"]
+                or sum(1 for x in d["cartes"] if x["modele"] == c["modele"]) == 1):
+        return img
+    return None
+
+
 def _fond(d, c):
     m = d["modeles"][c["modele"]]
     if d["options"]["fond"] != "carte":
@@ -294,6 +305,10 @@ def _taille_bande(d, c):
     m = d["modeles"][c["modele"]]
     l, h = m["_format"] if d["options"]["mode"] == "carte" else m["_zone"][2:]
     return l - RETRAIT, h - RETRAIT
+
+
+def _toute_la_carte(m):
+    return m["_zone"][2:] == m["_format"]
 
 
 def _zone_texte(d, c, r):
@@ -363,8 +378,9 @@ def construire(d, sortie, langue="fr", ids=None, une_seule=False):
                 avis.append(str(c["compromis"]))
             if c.get("verso"):
                 avis.append("verso avec du texte, non traduit")
-            if d["options"]["mode"] == "carte" and not _image_carte(d, c):
-                avis.append("carte entière sans image de la carte : fond uni")
+            if d["options"]["mode"] == "carte" and not _toute_la_carte(m) and not _image_propre(d, c):
+                avis.append("carte entière : fond uni, car l'image du modèle est celle d'une autre carte" if _image_carte(d, c)
+                            else "carte entière sans image de la carte : fond uni")
             etat[c["id"]] = {"taille": taille, "deborde": not tient, "avis": avis}
             premiers[c["id"]] = (p, r)
     w.end_page()
@@ -375,7 +391,8 @@ def construire(d, sortie, langue="fr", ids=None, une_seule=False):
         pg = doc[p]
         fond = _fond(d, c)
         if d["options"]["mode"] == "carte":
-            img = _image_carte(d, c)
+            # le texte occupe toute la carte : son image serait entièrement couverte
+            img = None if _toute_la_carte(d["modeles"][c["modele"]]) else _image_propre(d, c)
             if fond != "#ffffff" or img:
                 pg.draw_rect(zone, color=None, fill=_rgb(fond), overlay=False)
             if img:

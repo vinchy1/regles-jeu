@@ -75,6 +75,13 @@ But : lire ses cartes allemandes, japonaises… sans y coller quoi que ce soit :
 Modifier `cartes.json` (textes, zone, options, exemplaires), `planche` ou `controle` pour les cartes touchées (`--cartes`),
 puis `livrer`. Texte corrigé dans l'app par l'utilisateur : **son texte l'emporte**, ne pas le réécrire.
 
+**Quelques cartes seulement** (demande de l'app, numéros donnés) : ne toucher qu'à ces cartes, jamais aux zones, modèles,
+options, ni aux autres textes ; ni question de format, de coût ou de réglage, ni relecteurs. Demander de lire l'image :
+regarder celle **de la carte** (pas celle du modèle si la demande dit qu'elle n'en a pas), « vo » puis « fr » (et « en » si
+le jeu l'a), vocabulaire de `NOTES.md` et des autres cartes. Pour ces cartes, la demande l'emporte sur « corrige ».
+`controle --cartes` pour vérifier, `livrer`, puis résumer en quelques lignes ce qui a changé. Image illisible, ou demande
+qui touche d'autres cartes : le dire plutôt que deviner.
+
 ## Économiser les jetons
 Une image de plusieurs cartes plutôt qu'une par carte ; photos regardées en petit (`vue`), zooms seulement pour un mot
 douteux ; `cartes.json` écrit une fois, retouché ensuite avec l'outil d'édition ; ne pas lire `paste_up.py` au-delà de
