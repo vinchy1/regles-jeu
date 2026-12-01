@@ -13,6 +13,7 @@ dans une autre langue à alphabet latin installée)
   version anglaise possible dans la même spec : textes X("fr", "en"), voir l'en-tête du modèle) ;
 - livret à texte : planche d'aperçu, inventaire blocks.txt, extraction et contrôle des polices, devine la langue ;
 - livret scanné : planche d'aperçu et lecture automatique du texte (ocr.py -> zones.py) si la langue est installée ;
+- signale un livret qui a l'air d'être celui d'une extension (à ne pas ranger sous le nom du jeu de base) ;
 - cherche dans l'index et les NOTES.md des jeux déjà traduits ceux qui utilisent les mêmes polices.
 Affiche un résumé à lire avant d'écrire le spec."""
 import json, os, re, shutil, subprocess, sys
@@ -31,6 +32,17 @@ STOP = {"anglais": "the and of to is you your player card cards each with".split
         "espagnol": "el la los las de que y cartas jugador una".split(),
         "italien": "il la le di che e carte giocatore una gli".split(),
         "français": "le la les des et est carte cartes joueur une".split()}
+
+# mots d'une extension et du jeu de base : au moins 2 de chaque dans le texte = livret d'extension probable
+EXTENSION = re.compile(r"\b(?:expansion|extension|erweiterung|espansione|expansi[oó]n|expans[aã]o|uitbreiding)(?:s|en)?\b"
+                       r"|拡張|확장|扩展|擴充|擴展", re.I)
+BASE = re.compile(r"\b(?:base game|basic game|jeu de base|grundspiel|gioco base|juego base|jogo base|basisspel)\b"
+                  r"|基本セット|基本ゲーム|本体", re.I)
+
+
+def extension_probable(text):
+    text = re.sub(r"\s+", " ", text)
+    return len(EXTENSION.findall(text)) >= 2 and len(BASE.findall(text)) >= 2
 
 
 def clean_name(name):
@@ -164,6 +176,16 @@ def main():
             for manque, noms in groupes.items():
                 print(f"français manquants : {manque} — {', '.join(noms)}")
         fonts_found = [os.path.splitext(os.path.basename(f))[0] for f in files]
+
+    zf = os.path.join(tools, "zones.py")  # texte lu par l'OCR, pour un scan
+    if scan and os.path.isfile(zf):
+        lu = " ".join(re.findall(r'^Z\(\d+, \([^)]*\), "(.*)"\)', open(zf, encoding="utf8").read(), flags=re.M))
+    else:
+        lu = "\n".join(p.get_text() for p in doc)  # text (get_texttrace) n'a pas toujours les espaces
+    if extension_probable(lu) and " - " not in jeu:
+        print(f"\nEXTENSION ? Le texte parle plusieurs fois d'une extension et du jeu de base. Si c'est le livret d'une "
+              f"extension, « {jeu} » ne doit pas être le nom du jeu de base seul (sauf si ce jeu a déjà son dossier) : "
+              f"« <Jeu> - <Extension> », voir references/dossiers.md avant d'aller plus loin.")
 
     # jeux déjà traduits qui utilisent les mêmes polices
     notes = []

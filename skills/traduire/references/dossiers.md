@@ -39,3 +39,14 @@ nettoyé pour Windows — `preparer.py` le fait :
 Si un dossier du jeu existe déjà (autre édition, extension, nom choisi par l'utilisateur), s'en servir tel quel
 (passer ce nom à `preparer.py`). S'il est renommé après coup : relancer `livrer.py` n'est pas utile, mettre à
 jour `SRC` dans `spec.py`, la ligne d'index et `NOTES.md`.
+
+**Extension** (couverture, texte qui renvoie au jeu de base, fiche BoardGameGeek en `/boardgameexpansion/`) :
+- le jeu de base n'a pas de dossier dans la ludothèque : `<Jeu> - <Extension>`, le « : » du titre devenant « - »
+  (« Heaven & Ale: Kegs & More » → « Heaven & Ale - Kegs & More »). Jamais le nom du jeu de base seul : l'extension
+  passerait pour lui (catalogue, fiche BoardGameGeek), et sa place serait prise le jour où il arrive ;
+- le jeu de base a déjà son dossier : s'en servir, comme ci-dessus ;
+- dans les deux cas, `NOTES.md` : le dire dans « Sources », avec le lien BoardGameGeek **de l'extension** (pas celui
+  du jeu de base).
+`preparer.py` signale « EXTENSION ? » quand le texte parle plusieurs fois d'une extension et du jeu de base. C'est
+un indice (une règle de base peut citer ses extensions) : vérifier sur la planche. Nom à corriger : supprimer le
+dossier d'outils que `preparer.py` vient de créer (il n'y a rien d'autre dedans), puis le relancer avec le bon nom.

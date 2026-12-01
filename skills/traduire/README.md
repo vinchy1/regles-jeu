@@ -164,7 +164,9 @@ valeur" » (voir [plus bas](#corriger-une-traduction-déjà-faite)).
   titre japonais), nettoyé pour Windows : virgules, points d'exclamation et `\ / : * ? " < > |` sont retirés
   (« After You, Betobeto-san » → « After You Betobeto-san », « Dune: Imperium » → « Dune Imperium ») ; les noms
   réservés de Windows (`CON`, `NUL`…) reçoivent « (jeu) ». Si le dossier du jeu existe déjà, il est réutilisé tel
-  quel.
+  quel. Une **extension** dont le jeu de base n'est pas dans la ludothèque a son propre dossier, `<Jeu> - <Extension>`
+  (« Heaven & Ale - Kegs & More »), jamais le nom du jeu de base seul ; `preparer.py` signale un livret qui a l'air
+  d'en être une.
 - **Le dossier d'outils reste léger** (de l'ordre de 0,5 à 1,5 Mo par jeu) : à la livraison, les fichiers de travail
   sont supprimés et les polices réduites aux seuls caractères du français.
 - **L'index `LISEZMOI.md`** reste court même avec des centaines de jeux (une ligne : Jeu | Langue | Éditeur |

@@ -3,6 +3,15 @@
 Toutes les évolutions notables du plugin. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 numérotation [sémantique](https://semver.org/lang/fr/).
 
+## [1.7.8] — 2026-12-01
+### Corrigé
+- `traduire`, `rechercher` : le livret d'une **extension** n'est plus rangé sous le nom du jeu de base. Dossier
+  `<Jeu> - <Extension>` (« Heaven & Ale - Kegs & More », rangé à tort dans « Heaven & Ale »), ou celui du jeu de base
+  s'il est déjà dans la ludothèque ; lien BoardGameGeek de l'extension dans les notes (`references/dossiers.md`).
+### Ajouté
+- `preparer.py` signale « EXTENSION ? » quand le texte du livret (ou sa lecture OCR) parle au moins deux fois d'une
+  extension et deux fois du jeu de base. Indice seulement : sur toute une ludothèque, une poignée de livrets.
+
 ## [1.7.7] — 2026-11-22
 _(numérotée 1.7.5 dans la PR n° 6 de notoriousFabb, fusionnée le 2026-11-23 après les 1.7.2 et 1.7.3 de vinchy1)_
 ### Ajouté

@@ -96,7 +96,8 @@ Dossier de travail : `<scratchpad>/regles/<jeu>/`, vide au départ.
 
 ### 6. Note du jeu : `<Ludothèque>/_outils/<Jeu>/NOTES.md`
 `<Jeu>` = titre en lettres latines (anglais officiel, sinon romanisation imprimée), sans virgules, `!` ni
-`\ / : * ? " < > |`. Absente : la créer ; présente : ajouter ou compléter « Sources » sans toucher au reste.
+`\ / : * ? " < > |` ; extension : `<Jeu> - <Extension>`, jamais le nom du jeu de base seul (sauf s'il a déjà son
+dossier). Absente : la créer ; présente : ajouter ou compléter « Sources » sans toucher au reste.
 Liens tels quels, lignes vides omises :
 ```
 # <Jeu>

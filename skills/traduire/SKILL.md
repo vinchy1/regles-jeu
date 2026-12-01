@@ -37,6 +37,9 @@ un livret à problème est mis de côté et signalé.
    d'outils, texte ou scan, scripts et modèle de spec, planche, `blocks.txt`, polices, langue —
    `references/langues.md` —, OCR des scans → `zones.py`, jeux traduits aux mêmes polices). Regarder la planche,
    annoncer langue, pages, type. Nom en écriture non latine : `--nom-fichier` (`references/dossiers.md`).
+   - **Extension** : le livret d'une extension ne prend jamais le nom du jeu de base seul : `<Jeu> - <Extension>`
+     (« Heaven & Ale - Kegs & More »), ou le dossier du jeu de base s'il est déjà dans la ludothèque. Regarder la
+     couverture **avant** de lancer `preparer.py` ; « EXTENSION ? » dans son résumé → `references/dossiers.md`.
    - `NOTES.md` déjà présente (skill rechercher) : réutiliser ses liens.
    - **Jeu japonais** : fiche Tokyo Game Market et manuel de l'auteur avant le spec ; règle traduite ou de fan :
      comparer à l'original — `references/source.md`.
