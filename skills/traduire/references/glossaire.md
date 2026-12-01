@@ -13,6 +13,9 @@ Termes généraux, réutilisables d'un jeu à l'autre. Le vocabulaire propre à 
 | revoke (défausser alors qu'on pouvait fournir) | renonce |
 | Misère (aucun pli remporté) | Misère (gardé) |
 | round / game | manche / partie |
+| (jeux de type 18xx) Stock Round / Operating Round / Merger Round | tour de bourse / tour d'opérations / tour de fusion |
+| (18xx) share / certificate / treasury / bank pool / stock track | action / certificat / trésorerie / réserve de la banque / piste boursière |
+| (18xx) hub token / issue / redeem / pay out / withhold / rust | jeton de gare / émettre / racheter / verser / retenir / rouille |
 | hand / deal / deck | main / distribuer / paquet |
 | draw pile / draw display / discard | pioche / rivière / défausse |
 | unused deck (cartes écartées, non jouées) | paquet non utilisé (choix de l'utilisateur, pas « talon ») |
