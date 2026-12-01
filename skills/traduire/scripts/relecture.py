@@ -1,5 +1,6 @@
 """Relecture du texte seul (sans images) : moins cher que les images, et des contrôles que l'œil rate.
-Usage : python -X utf8 relecture.py   (dans le dossier d'outils du jeu, après le build)
+Usage : python -X utf8 relecture.py   (dans le dossier d'outils du jeu, après le build ; ou dans son dossier
+paste-up/ : textes des cartes de cartes.json, skill paste-up)
 
 Écrit texte_fr.txt : pour chaque paragraphe, l'original (« < ») puis le français (« > »), page par page — à lire en
 entier pour vérifier sens, oublis, ton et cohérence (bien moins de jetons que des images).
@@ -12,7 +13,7 @@ Signale (affiché et dans relecture.txt) :
 Livret scanné : l'original vient de Z(..., en="texte d'origine") s'il est donné (texte de zones.py).
 Spec bilingue (X("fr", "en")) : `LANGUE=en python -X utf8 relecture.py` relit la version anglaise et écrit
 texte_en.txt (orthographe anglaise ; contrôles propres au français et au glossaire laissés de côté)."""
-import glob, html as htmlmod, os, re, runpy, sys
+import glob, html as htmlmod, json, os, re, runpy, sys
 import pymupdf
 
 HERE = os.getcwd()
@@ -86,7 +87,17 @@ def stem(fr):
     return w[:max(4, len(w) - 2)] if len(w) > 4 else w
 
 
+def cartes():
+    """Textes des cartes à glisser (skill paste-up) : [(-1, carte, original, traduction)], balises ôtées."""
+    d = json.load(open(os.path.join(HERE, "cartes.json"), encoding="utf8"))
+    nu = lambda t: re.sub(r"\s+", " ", re.sub(r"\[#\w{6}\|([^\]]*)\]", r"\1", re.sub(
+        r"\*\*|__|\*", "", re.sub(r"\{[\w-]+\}", "[icône]", t or "")))).strip()
+    return [(-1, f"carte {c['id']}", nu(c.get("vo")), nu(c.get(LANG))) for c in d["cartes"] if (c.get(LANG) or "").strip()]
+
+
 def main():
+    if os.path.isfile(os.path.join(HERE, "cartes.json")) and not os.path.isfile(os.path.join(HERE, "spec.py")):
+        return relire(cartes())
     spec = runpy.run_path(os.path.join(HERE, "spec.py"))
     src = pymupdf.open(spec["SRC"])
     items = []  # (page, tag, original, français)
@@ -101,7 +112,10 @@ def main():
     for n, c in spec.get("CARDS", {}).items():
         for t in (c.values() if isinstance(c, dict) else c):
             items.append((-1, f"carte {n}", "", text_of(t)))
+    relire(items)
 
+
+def relire(items):
     out, page = [], None
     for pno, tag, en, fr in items:
         if pno != page:
@@ -120,6 +134,8 @@ def main():
         from spellchecker import SpellChecker
         sp = SpellChecker(language=LANG if LANG in ("fr", "en", "de", "es", "it", "pt") else "fr")
         notes = os.path.join(HERE, "NOTES.md")
+        if not os.path.isfile(notes):  # paste-up/ : notes du jeu, dans le dossier au-dessus
+            notes = os.path.join(HERE, "..", "NOTES.md")
         own = set(re.findall(r"[a-zà-ÿœ'-]+", open(notes, encoding="utf8").read().lower())) \
             if os.path.isfile(notes) else set()
         words = {}

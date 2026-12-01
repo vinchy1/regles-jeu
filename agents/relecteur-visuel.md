@@ -39,6 +39,13 @@ Le message te donne le dossier d'outils du jeu, le PDF d'origine, le PDF constru
    - alignement ou couleur différents de l'original (titres, encadrés, cartes).
 5. Supprimer les images que tu as créées (`side*.png`, `zoom_*.png`).
 
+## Cartes à glisser (skill paste-up)
+Le message donne `cartes.json` et les images de contrôle (`controle.png`…) au lieu des PDF : chaque carte seule à gauche,
+avec sa bande posée à droite. Regarder toutes les images, puis des zooms de la planche PDF au besoin. Chercher : texte
+d'origine qui dépasse de la bande, bande qui cache autre chose que le texte (nom de la carte, valeurs, symboles à
+garder), texte coupé ou serré contre le bord, symbole absent ou illisible, coupure de ligne malheureuse, taille très
+différente entre cartes voisines. Ne pas supprimer ces images. Rapport : `carte <id> gravité — défaut`.
+
 ## Rapport (ta réponse finale, rien d'autre)
 Seulement les défauts réels, du plus visible au moins visible, au plus 20 lignes :
 `p<page> (x0,y0,x1,y1) gravité (GÊNANT / MINEUR) — défaut — début du texte français concerné`

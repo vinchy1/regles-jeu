@@ -28,7 +28,7 @@ fiche Discord** dans la fiche du jeu de l'app Règles de jeu.
   vide (ou sa ligne omise) et signalée.
 - Récupère la couverture du jeu.
 - Joint les livrets **déjà présents dans le dossier du jeu** : anglais (ou VO s'il n'y a pas d'anglais), puis
-  français, tous dans le même message. Un livret de plus de 10 Mo est remplacé par sa version allégée (`_light.pdf`),
+  français, puis les cartes à glisser (`<Jeu>_paste-up_FR.pdf`) s'il y en a, tous dans le même message. Un livret de plus de 10 Mo est remplacé par sa version allégée (`_light.pdf`),
   faite au besoin sans toucher au livret d'origine.
 - Pas de livret dans le dossier : la skill `rechercher` le cherche et l'y enregistre. Pas de français : c'est
   signalé, rien n'est traduit sans votre demande (une traduction coûte cher en quota).
@@ -88,7 +88,7 @@ Cartes : <nombre> cartes (<l> x <h> mm)   (seulement si connu ; plusieurs format
 - **Titre du post** : le titre BGG exact (règle du « Guide des posts » du salon) ; sans BGG, celui de la boutique.
 - **Noms** : romanisation puis original entre parenthèses quand une source le donne — `Kentaro Yazawa (矢沢 賢太郎)`.
   L'écriture japonaise n'est jamais devinée.
-- **Pièces jointes** : couverture, livret anglais (ou VO), livret français.
+- **Pièces jointes** : couverture, livret anglais (ou VO), livret français, cartes à glisser s'il y en a.
 
 ---
 

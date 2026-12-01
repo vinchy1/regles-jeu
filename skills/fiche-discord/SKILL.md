@@ -72,7 +72,9 @@ post… ») avant de poster.
 Les livrets du dossier `<Ludothèque>/<Jeu>/` (racine seulement), **tous joints au message du post** (pas de
 réponse dans le post), dans cet ordre :
 1. le livret **anglais** (`…_EN.pdf`, ou l'original s'il est en anglais) ; sans anglais, l'original (VO) ;
-2. le livret **français** (`…_FR.pdf`, ou une règle française officielle).
+2. le livret **français** (`…_FR.pdf`, ou une règle française officielle) ;
+3. les **cartes à glisser** s'il y en a (`<Jeu>_paste-up_EN.pdf`, puis `_FR.pdf`, skill paste-up), après les livrets.
+   Ne pas les faire d'office.
 - Jamais `…_encre.pdf` ni `…_aide-memoire.pdf`, sauf demande.
 - **10 Mo au plus par fichier** (Discord, sans boost) : un livret plus lourd est remplacé par sa version allégée
   `…_light.pdf`, ou ses parties `…_light_partie1.pdf`, `…_partie2.pdf`… (une par message) ; absente, la faire
@@ -117,11 +119,11 @@ réponse dans le post), dans cet ordre :
   vérifier que c'est bien une image (en-tête), puis la copier ici.
 - `fiche.json` : ce que l'app et `webhook.py` lisent pour les pièces jointes (noms de fichiers du dossier du jeu) :
   ```json
-  {"livrets": ["<livret anglais (ou VO)>.pdf", "<livret français>.pdf"], "salon": "<lien du salon>", "maj": "<AAAA-MM-JJ>"}
+  {"livrets": ["<livret anglais (ou VO)>.pdf", "<livret français>.pdf", "<Jeu>_paste-up_FR.pdf"], "salon": "<lien du salon>", "maj": "<AAAA-MM-JJ>"}
   ```
   Noms du livret complet (l'app et `webhook.py` prennent d'eux-mêmes sa version `_light.pdf` — `webhook.py` aussi ses parties
   `_light_partieN.pdf` — au-delà de 10 Mo) ;
-  un livret qui manque n'y figure pas ; ce sont des noms de fichiers du dossier du jeu `<Ludothèque>/<Jeu>/`. La
+  un livret qui manque (ou des cartes à glisser jamais faites) n'y figure pas ; ce sont des noms de fichiers du dossier du jeu `<Ludothèque>/<Jeu>/`. La
   couverture n'y figure pas : elle est trouvée dans `fiche/`.
 Fiche déjà là (« refaire ») : la remplacer, mais garder `envoye.txt` (lien du post déjà publié).
 

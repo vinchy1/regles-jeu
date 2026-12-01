@@ -123,6 +123,8 @@ def indexer(ludo, jeu, tools, typ):
     rows = [i for i, l in enumerate(lines) if l.startswith(f"| {jeu} |")]
     table = [i for i, l in enumerate(lines) if l.startswith("|")]
     if rows:
+        if "cartes à glisser" in lines[rows[0]]:  # paste-up déjà livrés (skill paste-up) : la mention reste
+            row = row.replace(f"| {typ} |", f"| {typ} + cartes à glisser |", 1)
         lines[rows[0]] = row
     elif table:  # new row right after the table's last row, not after the notes that follow it
         lines.insert(table[-1] + 1, row)

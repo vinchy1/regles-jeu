@@ -1,12 +1,13 @@
 # regles-jeu
 
 [![Plugin Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](https://code.claude.com/docs/fr/plugins)
-[![Version](https://img.shields.io/badge/version-1.7.8-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-blue)](CHANGELOG.md)
 [![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-informational)](#)
 
 **Plugin Claude Code pour jouer en français (ou en anglais) à des jeux de société venus d'ailleurs.**
 Donnez le nom d'un jeu : Claude trouve son livret de règles sur internet, l'enregistre en PDF, puis le traduit
-**en gardant exactement la mise en page** (polices, illustrations, icônes, encadrés). Il prépare aussi la
+**en gardant exactement la mise en page** (polices, illustrations, icônes, encadrés). Il traduit aussi le **texte des
+cartes**, en bandes à glisser dans les protège-cartes, et prépare la
 **fiche de présentation** du jeu pour un forum Discord de joueurs, livrets anglais et français joints.
 
 > « Trouve-moi les règles de Hyakuju Parade » → livret anglais officiel téléchargé →
@@ -42,6 +43,8 @@ flowchart LR
     C --> D["traduire<br/>FR, et EN si demandé"]
     D --> E["Relecture<br/>texte + visuel"]
     E --> F["&lt;Jeu&gt;/livret_FR.pdf<br/>+ index de la ludothèque"]
+    E -.-> P["paste-up<br/>cartes à glisser"]
+    P --> G
     F --> G["fiche-discord<br/>BGG, boutique, LEX PLI"]
     G --> H["&lt;Jeu&gt;/fiche/<br/>post Discord prêt à coller"]
 ```
@@ -66,6 +69,13 @@ flowchart LR
 - Contrôles automatiques (débordements, texte oublié, orthographe) et relecture par deux agents dédiés.
 - Range le résultat à côté de l'original et tient à jour l'index de la ludothèque.
 
+**Cartes à glisser** ([`paste-up`](skills/paste-up/SKILL.md))
+- Pour un jeu dont les cartes portent du texte : des **bandes traduites** à imprimer (A4, taille réelle, papier 80 g),
+  découper et glisser dans la sleeve par-dessus la carte ; carte entière et fond couleur de la carte en option.
+- Texte pris dans un paste-up de fan de BoardGameGeek, le livret, des photos des cartes ou un texte collé ; une carte en
+  plusieurs exemplaires n'est traduite qu'une fois.
+- Tout tient dans `cartes.json` : une correction (texte, zone) refait le PDF sans Claude, ici ou dans l'app Règles de jeu.
+
 **Fiche Discord** ([`fiche-discord`](skills/fiche-discord/README.md))
 - Prépare le post qui présente un jeu dans un salon forum Discord — par défaut *discussion-par-titre* du serveur
   Golden Meeple, au format de son post « Bibliothèque » : titre BGG exact, auteur / illustrateur / éditeur /
@@ -73,7 +83,7 @@ flowchart LR
   nombre et format des cartes.
 - Lit BoardGameGeek par son **API officielle** (clé BGG personnelle) : le site bloque les navigateurs pilotés.
 - Joint la couverture et les livrets **déjà dans le dossier du jeu**, anglais (ou VO) puis français, tous dans le
-  même message ; prend d'elle-même la version allégée d'un livret de plus de 10 Mo.
+  même message, puis les cartes à glisser s'il y en a ; prend d'elle-même la version allégée d'un livret de plus de 10 Mo.
 - Range la fiche avec les outils du jeu, dans `_outils/<Jeu>/fiche/` (synchronisée avec eux), sans recopier les PDF. N'ouvre jamais Discord et ne
   publie rien : vous postez à la main (l'app Règles de jeu copie chaque élément d'un clic), ou plus tard par un
   webhook créé par un admin du serveur.
@@ -160,6 +170,7 @@ Les skills se déclenchent seules d'après votre demande ; les commandes directe
 | « Dans Merge Take, remplace "la plus forte" par "de plus haute valeur" » | correction d'une traduction déjà livrée |
 | « Ce livret est tout noir, je vais l'imprimer » | version économe en encre, en plus du livret normal |
 | « Il est trop lourd pour Discord » | version allégée sous 10 Mo, le livret d'origine étant conservé |
+| « Fais les cartes à glisser de Stich-Meister » | bandes traduites à glisser dans les sleeves, `<Jeu>_paste-up_FR.pdf` |
 | « Fais la fiche Discord de The Good Farmer » | fiche du salon Golden Meeple dans `_outils/<Jeu>/fiche/`, prête à coller |
 
 Exemple réel :
@@ -180,6 +191,7 @@ Guides complets : [rechercher](skills/rechercher/README.md#utilisation) ·
 |---|---|---|---|
 | `rechercher` | skill | trouve et télécharge le livret | celui de la session |
 | `traduire` | skill | traduit et met en page | celui de la session |
+| `paste-up` | skill | traduit le texte des cartes en bandes à glisser dans les sleeves | celui de la session |
 | `fiche-discord` | skill | prépare la fiche du jeu pour un forum Discord (Golden Meeple) | celui de la session |
 | `regles-jeu:relecteur-texte` | agent | relit la traduction (contresens, oublis, vocabulaire, fautes) | Sonnet |
 | `regles-jeu:relecteur-visuel` | agent | compare chaque page à l'original | Sonnet |
@@ -190,6 +202,7 @@ agents/           les deux relecteurs
 skills/
 ├── rechercher/   SKILL.md, references/ (cas particuliers), scripts/ (Game Market, téléchargement, pages web)
 ├── traduire/     SKILL.md, references/, scripts/ (préparation, construction, contrôles, livraison), exemples/
+├── paste-up/     SKILL.md, references/ (photos), scripts/ (moteur paste_up.py)
 └── fiche-discord/ SKILL.md, references/ (webhook), scripts/ (boutique Golden Meeple, webhook)
 CHANGELOG.md      historique des versions
 ```
@@ -200,10 +213,11 @@ CHANGELOG.md      historique des versions
 ```
 <Ludothèque>/
 ├── A traduire/          PDF déposés, en attente de traduction
-├── <Jeu>/               livrets : original, _FR.pdf, _EN.pdf (et _light.pdf, _encre.pdf, _aide-memoire.pdf)
+├── <Jeu>/               livrets : original, _FR.pdf, _EN.pdf (et _light.pdf, _encre.pdf, _aide-memoire.pdf, _paste-up_FR.pdf)
 └── _outils/
     ├── LISEZMOI.md      index des jeux traduits (une ligne par jeu)
     └── <Jeu>/           outils du jeu (spec, polices, NOTES.md avec les liens et les choix)
+        ├── paste-up/    cartes à glisser : cartes.json, images des cartes, symboles
         └── fiche/       fiche Discord : titre.txt, message.txt, notes.txt, couverture.*, fiche.json
 ```
 Le dossier d'outils de chaque jeu est conservé pour pouvoir corriger une traduction plus tard. Le sous-dossier
@@ -220,6 +234,7 @@ webhook Discord se range hors de la ludothèque (qui peut être synchronisée su
 | Plugin installé, inutilisé | ~650 jetons par session (descriptions des skills et des agents) |
 | Recherche d'un jeu | quelques dizaines de milliers de jetons |
 | Traduction d'un livret de quelques pages | 150 000 à 200 000 jetons ; davantage pour un scan ou un long livret |
+| Cartes à glisser d'un jeu | quelques dizaines de milliers de jetons pour 30 à 40 cartes courtes ; davantage depuis des photos |
 | Fiche Discord d'un jeu | quelques dizaines de milliers de jetons (recherches web, aucun livret relu) |
 
 Les scripts font le travail mécanique, les images ne sont regardées qu'à bon escient et les relectures tournent
@@ -264,6 +279,7 @@ Les changements de chaque version sont dans le [CHANGELOG](CHANGELOG.md).
 - Testé sous Windows ; la lecture automatique des scans est propre à Windows.
 - Version économe en encre : pour les livrets à texte et les livrets recomposés, pas pour les scans (le fond y est
   l'image scannée elle-même).
+- Cartes à glisser : recto seulement ; le format vient de BoardGameGeek ou du Game Market, à confirmer sur une vraie carte.
 - Fiche Discord : les doublons (jeu déjà présenté dans le salon) ne sont pas vérifiés, Claude n'ouvrant jamais
   Discord ; la publication par webhook attend qu'un admin du serveur en crée un ; le webhook ne sait ni épingler
   le post ni poser les étiquettes du forum.

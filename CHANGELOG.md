@@ -3,6 +3,24 @@
 Toutes les évolutions notables du plugin. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 numérotation [sémantique](https://semver.org/lang/fr/).
 
+## [1.8.0] — 2026-12-01
+### Ajouté
+- Skill **`paste-up`** : les « cartes à glisser », bandes traduites à imprimer, découper et glisser dans la sleeve
+  par-dessus la carte (allemand, japonais…). Texte pris dans un paste-up de fan de BoardGameGeek, le livret, des photos
+  ou un texte collé ; bande à la taille de la zone de texte ou carte entière, fond blanc ou couleur de la carte,
+  symboles recopiés de la carte, police réduite au besoin jamais sous 6 pt, compromis signalés carte par carte.
+  Livraison : `<Jeu>/<Jeu>_paste-up_FR.pdf` (et `_EN`), index à jour.
+- Moteur `skills/paste-up/scripts/paste_up.py` : tire la planche A4 (taille réelle, traits de coupe, règle de contrôle de
+  5 cm, une bande par exemplaire) de `_outils/<Jeu>/paste-up/cartes.json`, seule référence, sans Claude ; images de
+  contrôle, cartes redressées d'une photo, symboles découpés. Essayé sur Stich-Meister (40 cartes, d'après le paste-up
+  anglais de fan) et The Tricktaker's Guide To The Galaxy (30 cartes japonaises, d'après des photos).
+- `relecture.py` relit aussi les textes de `cartes.json` ; les deux relecteurs savent contrôler des cartes à glisser.
+- `fiche-discord` : les PDF des cartes à glisser sont joints au post, après les livrets (`webhook.py` les ajoute même à
+  une fiche préparée avant eux).
+- Skills tierces `grill-me` et `grilling` (mattpocock/skills) dans le dépôt.
+### Corrigé
+- `livrer.py` garde la mention « cartes à glisser » de la ligne d'index quand un livret est livré après elles.
+
 ## [1.7.8] — 2026-12-01
 ### Corrigé
 - `traduire`, `rechercher` : le livret d'une **extension** n'est plus rangé sous le nom du jeu de base. Dossier

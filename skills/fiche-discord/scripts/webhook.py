@@ -2,7 +2,8 @@
 
     python -I -X utf8 webhook.py "<Ludothèque>/<Jeu>"                 ESSAI : contrôle tout, n'envoie rien
     python -I -X utf8 webhook.py "<Ludothèque>/<Jeu>" --envoyer       crée le post, en un seul message : titre,
-                                                                      message, couverture et livrets de fiche.json
+                                                                      message, couverture, livrets de fiche.json, puis cartes
+                                                                      à glisser (<Jeu>_paste-up_XX.pdf) s'il y en a
 
 La fiche est avec les outils du jeu, <Ludothèque>/_outils/<Jeu>/fiche/ (titre.txt, message.txt, couverture.*,
 fiche.json) ; les livrets restent dans le dossier du jeu, <Ludothèque>/<Jeu>/. Adresse du webhook : variable d'environnement DISCORD_WEBHOOK_FICHES, ou
@@ -67,6 +68,9 @@ def pieces(jeu, fiche, problemes):
         problemes.append("fiche.json illisible")
     noms = info.get("livrets") or [*(info.get("premier") or []), *(info.get("reponse") or [])]
     out = sorted(f for f in fiche.glob("couverture.*") if f.is_file())[:1]
+    # cartes à glisser (skill paste-up), après les livrets, même si la fiche a été préparée avant elles
+    noms = [*noms, *(n for lg in ("EN", "FR") if (jeu / (n := f"{jeu.name}_paste-up_{lg}.pdf")).is_file())]
+    noms.sort(key=lambda n: "_paste-up_" in str(n))
     for nom in dict.fromkeys(noms):
         f = jeu / os.path.basename(str(nom))
         # trop lourd pour Discord : sa version allégée, si elle existe, en un fichier ou en parties (comprimer.py)

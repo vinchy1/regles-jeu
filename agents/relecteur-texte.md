@@ -35,6 +35,11 @@ Le message te donne le dossier d'outils du jeu (`_outils/<Jeu>/`) et le dossier 
    naturelle. Les guillemets droits de l'anglais sont changés en “ ” par le moteur : ne pas les signaler.
    Préciser FR ou EN devant chaque problème.
 
+6. **Cartes à glisser** (dossier `…/paste-up/` avec `cartes.json`, skill paste-up) : `relecture.py` est celui de la skill
+   traduire, lancé dans ce dossier ; `[carte 21]` = une carte. Mêmes contrôles ; en plus, la même formule d'une carte à
+   l'autre doit être traduite de la même façon, et une carte condensée (« compromis » dans `cartes.json`) garder toute
+   sa règle. Une carte dont l'original est une traduction de fan : contrôler contre ce texte.
+
 ## Rapport (ta réponse finale, rien d'autre)
 Seulement les problèmes réels, du plus grave au moins grave, au plus 25 lignes :
 `[bN] gravité (SENS / OUBLI / VOCAB / LANGUE) — « extrait du français » → « correction proposée » — raison courte`
