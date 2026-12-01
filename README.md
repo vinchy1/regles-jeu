@@ -69,12 +69,15 @@ flowchart LR
 - Contrôles automatiques (débordements, texte oublié, orthographe) et relecture par deux agents dédiés.
 - Range le résultat à côté de l'original et tient à jour l'index de la ludothèque.
 
-**Cartes à glisser** ([`paste-up`](skills/paste-up/SKILL.md))
+**Cartes à glisser** ([`paste-up`](skills/paste-up/README.md))
 - Pour un jeu dont les cartes portent du texte : des **bandes traduites** à imprimer (A4, taille réelle, papier 80 g),
   découper et glisser dans la sleeve par-dessus la carte ; carte entière et fond couleur de la carte en option.
+- En carte entière, le texte occupe toute la carte, ou une zone plus petite avec l'illustration autour (zone à part de celle
+  de la bande) ; l'image d'une autre carte n'est jamais imprimée.
 - Texte pris dans un paste-up de fan de BoardGameGeek, le livret, des photos des cartes ou un texte collé ; une carte en
   plusieurs exemplaires n'est traduite qu'une fois.
 - Tout tient dans `cartes.json` : une correction (texte, zone) refait le PDF sans Claude, ici ou dans l'app Règles de jeu.
+- Retouche de **quelques cartes seulement** (lire une nouvelle photo, raccourcir…), sans refaire les autres.
 
 **Fiche Discord** ([`fiche-discord`](skills/fiche-discord/README.md))
 - Prépare le post qui présente un jeu dans un salon forum Discord — par défaut *discussion-par-titre* du serveur
@@ -202,7 +205,7 @@ agents/           les deux relecteurs
 skills/
 ├── rechercher/   SKILL.md, references/ (cas particuliers), scripts/ (Game Market, téléchargement, pages web)
 ├── traduire/     SKILL.md, references/, scripts/ (préparation, construction, contrôles, livraison), exemples/
-├── paste-up/     SKILL.md, references/ (photos), scripts/ (moteur paste_up.py)
+├── paste-up/     README.md, SKILL.md, references/ (photos), scripts/ (moteur paste_up.py)
 └── fiche-discord/ SKILL.md, references/ (webhook), scripts/ (boutique Golden Meeple, webhook)
 CHANGELOG.md      historique des versions
 ```
