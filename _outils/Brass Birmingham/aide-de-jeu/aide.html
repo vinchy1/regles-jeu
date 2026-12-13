@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Brass : Birmingham – Aide de jeu</title>
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --encre:#24211d; --nuit:#1d2838; --nuit2:#2c3a50; --laiton:#b48a3c; --laiton-clair:#e3c886;
+  --bordeaux:#7c2230; --parchemin:#f5ecd8; --parchemin2:#ebdcbc; --trait:#cdb68a;
+  --canal:#2d5f8f; --rail:#2a2a2a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'EB Garamond',Georgia,serif;font-size:9.6pt;line-height:1.24;color:var(--encre);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:7mm 8mm 6mm;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%, #fbf5e6 0%, var(--parchemin) 55%, #ecdcb9 100%);
+  page-break-after:always;display:flex;flex-direction:column;gap:2.6mm}
+.page:last-child{page-break-after:auto}
+.page::before{content:"";position:absolute;inset:3.2mm;border:1.4pt solid var(--nuit);outline:0.5pt solid var(--laiton);outline-offset:-2.2pt;pointer-events:none}
+p{margin:0}
+b,strong{font-weight:700}
+em{font-style:italic}
+
+/* ---------- en-tête ---------- */
+.entete{background:linear-gradient(180deg,#26344a,#141c28);color:#f2e6c9;border:1pt solid var(--laiton);
+  display:flex;align-items:center;justify-content:space-between;padding:2.2mm 5mm 2.4mm;margin-top:1mm}
+.entete h1{font-family:'Cinzel',serif;font-weight:800;font-size:25pt;letter-spacing:.32em;margin:0;line-height:1}
+.entete h1 small{display:block;font-size:9.5pt;letter-spacing:.62em;color:var(--laiton-clair);margin-top:1mm}
+.entete .sous{text-align:right;font-size:10pt;line-height:1.25;color:#e8dcc0}
+.entete .sous b{font-family:'Cinzel';letter-spacing:.12em;color:var(--laiton-clair);font-size:10.5pt}
+
+.frise{display:flex;gap:1.2mm}
+.frise div{flex:1;display:flex;align-items:center;gap:1.4mm;background:var(--parchemin2);border:0.6pt solid var(--trait);
+  padding:1mm 1.6mm;font-family:'Cinzel';font-weight:800;font-size:6.6pt;letter-spacing:.04em;color:var(--nuit);line-height:1.1}
+.frise div.ici{background:var(--nuit);color:var(--laiton-clair);border-color:var(--laiton)}
+.frise span.n{flex:none}
+
+/* ---------- sections ---------- */
+.section{border:0.8pt solid var(--nuit2);background:rgba(255,252,243,.55)}
+.titre{display:flex;align-items:center;gap:2.5mm;background:linear-gradient(180deg,#2c3a50,#1b2534);color:#f3e7c8;
+  padding:1.1mm 3mm;font-family:'Cinzel';font-weight:800;letter-spacing:.2em;font-size:10.5pt}
+.titre .quand{margin-left:auto;font-family:'EB Garamond';letter-spacing:0;font-weight:400;font-style:italic;font-size:9pt;color:var(--laiton-clair)}
+.n{display:inline-flex;align-items:center;justify-content:center;width:6.2mm;height:6.2mm;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f0d595,#a77a2c 70%);color:#1b2534;border:0.6pt solid #5d4317;
+  font-family:'Cinzel';font-weight:800;font-size:9.5pt;letter-spacing:0;flex:none}
+.frise .n{width:4.6mm;height:4.6mm;font-size:7pt}
+.corps{padding:2mm 3mm}
+
+h3{font-family:'Cinzel';font-weight:800;font-size:8.4pt;letter-spacing:.1em;color:var(--bordeaux);margin:0 0 1mm;
+  border-bottom:0.6pt solid var(--trait);padding-bottom:.4mm;display:flex;align-items:center;gap:1.5mm}
+h3 img{height:5mm}
+
+/* listes numérotées en pastilles */
+ol.etapes{list-style:none;margin:0;padding:0;counter-reset:e}
+ol.etapes>li{counter-increment:e;position:relative;padding-left:5.2mm;margin-bottom:.9mm}
+ol.etapes>li::before{content:counter(e);position:absolute;left:0;top:.2mm;width:3.9mm;height:3.9mm;border-radius:50%;
+  background:var(--nuit2);color:#fff;font-family:'Cinzel';font-weight:800;font-size:6.4pt;display:flex;align-items:center;justify-content:center}
+ul.puces{margin:0;padding:0 0 0 3.4mm}
+ul.puces>li{margin-bottom:.6mm}
+ul.puces>li::marker{color:var(--laiton)}
+
+/* pictos dans le texte */
+img.i{height:1.35em;vertical-align:-.34em;margin:0 .06em}
+img.i.p{height:1.05em;vertical-align:-.18em}
+img.i.g{height:1.8em;vertical-align:-.6em}
+img.carte{height:2.1em;vertical-align:-.75em;border-radius:1pt;box-shadow:0 0 0 .3pt #0006}
+
+/* pastilles de période */
+.per{display:inline-flex;align-items:center;gap:.8mm;border-radius:6pt;padding:.15mm 1.6mm .15mm .5mm;color:#fff;
+  font-family:'Cinzel';font-weight:800;font-size:6.3pt;letter-spacing:.06em;vertical-align:.06em;white-space:nowrap}
+.per img{height:3.1mm;background:#fff;border-radius:50%}
+.per.canal{background:var(--canal)}
+.per.rail{background:var(--rail)}
+.ligne-per{display:flex;gap:1.5mm;align-items:baseline;margin:.7mm 0}
+.ligne-per .per{flex:none}
+
+.note{font-size:8.6pt;font-style:italic;color:#4a4238}
+.attention{border-left:2.2pt solid var(--bordeaux);background:#f3e1d2;padding:1mm 2mm;margin-top:1mm}
+.encart{background:var(--parchemin2);border:0.6pt solid var(--trait);padding:1.4mm 2.2mm}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.4mm}
+
+/* arbres de provenance */
+.source{display:flex;flex-direction:column;gap:.9mm}
+.source .opt{display:flex;gap:1.4mm;align-items:flex-start;background:#fffaf0;border:0.6pt solid var(--trait);padding:.9mm 1.4mm}
+.source .opt .k{font-family:'Cinzel';font-weight:800;font-size:7pt;color:#fff;background:var(--bordeaux);border-radius:2pt;padding:.2mm 1.1mm;flex:none;margin-top:.3mm}
+.source .sinon{font-family:'Cinzel';font-weight:800;font-size:6.5pt;color:var(--bordeaux);letter-spacing:.1em;padding-left:1.5mm}
+.cond{font-weight:700;color:var(--nuit)}
+
+/* fiches action */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+.fiche{border:0.8pt solid var(--nuit2);background:#fffaf0;display:flex;flex-direction:column}
+.fiche .tete{display:flex;align-items:center;gap:2mm;background:linear-gradient(180deg,#ece0c4,#dfcda6);border-bottom:0.8pt solid var(--nuit2);padding:.8mm 2.2mm}
+.fiche .tete img{height:7.5mm}
+.fiche .tete h2{font-family:'Cinzel';font-weight:800;font-size:10.5pt;letter-spacing:.14em;margin:0;color:var(--nuit)}
+.fiche .tete .carte-req{margin-left:auto;text-align:right;font-size:8.3pt;line-height:1.15}
+.fiche .corps{padding:1.1mm 2.4mm 1.2mm}
+.rub{font-family:'Cinzel';font-weight:800;font-size:6.8pt;letter-spacing:.12em;color:var(--bordeaux);margin:1.1mm 0 .4mm}
+.rub:first-child{margin-top:0}
+.cout{display:inline-block;background:var(--nuit);color:#f3e7c8;border-radius:2pt;padding:0 1.2mm;font-weight:600}
+
+.bandeau{background:var(--nuit);color:#f1e5c6;border:0.8pt solid var(--laiton);padding:1.6mm 3mm;display:grid;grid-template-columns:auto 1fr 1fr;gap:3mm;align-items:center}
+.bandeau .gros{font-family:'Cinzel';font-weight:800;font-size:12pt;color:var(--laiton-clair);letter-spacing:.06em;line-height:1.1;text-align:center}
+.bandeau .gros small{display:block;font-size:7.5pt;letter-spacing:.1em;color:#e6d7b4}
+.bandeau ul{margin:0;padding-left:3.4mm}
+.bandeau li{margin-bottom:.4mm}
+.bandeau li::marker{color:var(--laiton-clair)}
+
+.bonus{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2mm;margin-top:.8mm}
+.bonus div{display:flex;gap:1.2mm;align-items:center;font-size:8.2pt;line-height:1.1}
+.bonus img{height:8mm;flex:none}
+
+.p2{font-size:9.6pt;gap:2.6mm}
+.p2 img.carte{height:1.8em;vertical-align:-.6em}
+.legende{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2mm 2mm;font-size:8.4pt}
+.legende div{display:flex;align-items:center;gap:1.4mm;line-height:1.1}
+.legende img{height:6mm;flex:none}
+.pied{margin-top:auto;text-align:center;font-size:7.2pt;color:#6b5f4c;font-style:italic}
+.flex{display:flex;gap:2mm;align-items:center}
+.tuiles{display:flex;gap:1mm;align-items:center}
+.tuiles img{height:9mm}
+.tag{font-family:'Cinzel';font-weight:800;font-size:6.8pt;letter-spacing:.1em;color:var(--nuit)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+</style>
+</head>
+<body>
+
+<!-- =============================== PAGE 1 =============================== -->
+<section class="page">
+  <header class="entete">
+    <h1>BRASS<small>BIRMINGHAM</small></h1>
+    <div class="sous"><b>AIDE DE JEU</b><br>Les règles dans l'ordre de la partie<br>
+      <span style="font-size:8.5pt;color:var(--laiton-clair)">2 à 4 joueurs · 8 / 9 / 10 manches par période à 4 / 3 / 2 joueurs</span></div>
+  </header>
+
+  <nav class="frise">
+    <div class="ici"><span class="n">1</span>Mise en place</div>
+    <div><span class="n">2</span>Un tour de jeu</div>
+    <div><span class="n">3</span>Fin de manche</div>
+    <div><span class="n">4</span>Fin des canaux</div>
+    <div><span class="n">5</span>Chemins de fer</div>
+    <div><span class="n">6</span>Fin de partie</div>
+  </nav>
+
+  <div class="section">
+    <div class="titre"><span class="n">1</span>MISE EN PLACE</div>
+    <div class="corps cols2">
+      <div>
+        <h3>Plateau central</h3>
+        <ol class="etapes">
+          <li>Placer le plateau central côté recto.</li>
+          <li>Retirer les <b>cartes</b> et les <b>tuiles Marchand</b> réservées à plus de joueurs (nombre de joueurs indiqué en bas à droite des cartes, en haut des tuiles Marchand).</li>
+          <li>Faire deux piles : <b>Jokers Lieu</b> <img class="carte" src="pictos/carte-joker-lieu.png"> et <b>Jokers Industrie</b> <img class="carte" src="pictos/carte-joker-industrie.png">, sur leurs emplacements.</li>
+          <li>Mélanger toutes les autres cartes : <b>pioche</b> face cachée sur le 3<sup>e</sup> emplacement.</li>
+          <li>Mélanger les tuiles Marchand, en placer <b>1 face visible</b> sur chaque case Marchand utilisée.
+            <span class="note">2 joueurs : aucune à Warrington ni Nottingham. 3 joueurs : aucune à Nottingham.</span></li>
+          <li>1 :biere: sur chaque case Tonneau voisine d'une tuile Marchand.</li>
+          <li><b>Marché du charbon</b> : 1 :charbon: par case, <b>sauf une</b> case à 1 £.</li>
+          <li><b>Marché du fer</b> : 1 :fer: par case, <b>sauf les deux</b> cases à 1 £.</li>
+          <li><b>Réserve</b> : le reste des cubes et des Tonneaux. <b>Banque</b> : les pièces :piece1: :piece5: :piece15:.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Chaque joueur</h3>
+        <ol class="etapes">
+          <li>Prend un plateau de joueur et <b>17 £</b>.</li>
+          <li>Choisit une tuile Personnage et prend les <b>tuiles Liaison</b> de sa couleur.</li>
+          <li>Place les <b>tuiles Industrie</b> de sa couleur sur son plateau, <b>côté recto</b> (haut de la tuile coloré, sans PV en bas à gauche).
+            <div class="tuiles" style="margin-top:.8mm"><img src="pictos/filature.png"><img src="pictos/manufacture.png"><img src="pictos/ceramique.png"><img src="pictos/mine.png"><img src="pictos/siderurgie.png"><img src="pictos/brasserie.png"></div>
+            <span class="note">Filature de coton · Manufacture · Usine de céramique · Mine de charbon · Usine sidérurgique · Brasserie</span></li>
+          <li>Marqueur de <b>PV</b> sur la case 0, marqueur de <b>Revenu</b> sur la case 10 (niveau de revenu 0) de la piste Progression.</li>
+          <li>Pioche <b>8 cartes</b> (sa main), puis <b>1 carte</b> posée face cachée : le début de sa défausse.</li>
+        </ol>
+        <div class="encart" style="margin-top:1.2mm"><b>Pour finir :</b> mélanger les tuiles Personnage et les placer au hasard sur la piste <b>Ordre de la manche</b> : c'est l'ordre du premier tour.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="flex:1;display:flex;flex-direction:column">
+    <div class="titre">À CONSULTER EN COURS DE PARTIE<span class="quand">réseau, ressources, tuiles retournées</span></div>
+    <div class="corps" style="display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 3mm;flex:1">
+
+      <div>
+        <h3>Réseau de transport</h3>
+        <p>Un lieu fait partie de <b>ton réseau</b> s'il contient <b>une de tes tuiles Industrie</b>, ou s'il est <b>adjacent à une de tes tuiles Liaison</b>.</p>
+        <p style="margin-top:1mm">Deux lieux sont <b>reliés</b> s'il existe une route continue de tuiles Liaison entre eux, <b>quels qu'en soient les propriétaires</b>.</p>
+        <p style="margin-top:1mm"><b>Relié à un Marchand</b> = relié à une case Marchand portant l'icône :liaison:.</p>
+      </div>
+
+      <div>
+        <h3>Retourner une tuile Industrie</h3>
+        <ul class="puces">
+          <li><b>Filature, Manufacture, Céramique</b> : par l'action <b>Vente</b>.</li>
+          <li><b>Mine, Usine sidérurgique, Brasserie</b> : dès que le <b>dernier</b> cube ou Tonneau en est retiré, <b>même pendant le tour d'un adversaire</b>.</li>
+          <li>Son propriétaire avance aussitôt son <b>Revenu</b> du nombre de <b>cases</b> (pas de niveaux) indiqué en bas à droite <img class="i g" src="pictos/revenu3.png">. Le niveau de revenu ne dépasse pas 30.</li>
+          <li>Tuile retournée = haut <b>noir</b> + <b>PV</b> en bas à gauche.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3><img src="pictos/charbon.png" style="height:4mm"> Acheminer du charbon</h3>
+        <p class="note" style="margin-bottom:.8mm">La tuile construite (Industrie ou Liaison ferroviaire) doit être <b>reliée</b> à la source, une fois posée.</p>
+        <div class="source">
+          <div class="opt"><span class="k">1</span><div>La <b>Mine de charbon non retournée la plus proche</b> (en nombre de Liaisons), à n'importe quel joueur : <b>gratuit</b>. À égalité, au choix. Mine vide → la suivante la plus proche.</div></div>
+          <div class="sinon">SINON, SEULEMENT SI AUCUNE MINE RELIÉE</div>
+          <div class="opt"><span class="k">2</span><div>Le <b>Marché du charbon</b>, <span class="cond">si relié à un Marchand :liaison:</span>. Acheter un par un les cubes <b>les moins chers</b>. Marché vide → <b>8 £</b> le cube (réserve).</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3><img src="pictos/fer.png" style="height:4mm"> Acheminer du fer</h3>
+        <p class="note" style="margin-bottom:.8mm"><b>Aucune liaison nécessaire</b> pour le fer.</p>
+        <div class="source">
+          <div class="opt"><span class="k">1</span><div><b>N'importe quelle Usine sidérurgique non retournée</b>, de n'importe quel joueur, à n'importe quelle distance : <b>gratuit</b>. Plusieurs usines possibles.</div></div>
+          <div class="sinon">SINON, SEULEMENT S'IL N'Y EN A AUCUNE</div>
+          <div class="opt"><span class="k">2</span><div>Le <b>Marché du fer</b> : acheter un par un les cubes <b>les moins chers</b>. Marché vide → <b>6 £</b> le cube (réserve).</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3><img src="pictos/biere.png" style="height:4.4mm"> Fournir de la bière</h3>
+        <p class="note" style="margin-bottom:.8mm">Nombre de Tonneaux : en haut à droite de la tuile vendue. Sources mélangeables.</p>
+        <div class="source">
+          <div class="opt"><span class="k">A</span><div>Tes <b>propres Brasseries</b> non retournées : <b>pas besoin d'être relié</b>.</div></div>
+          <div class="opt"><span class="k">B</span><div>Une <b>Brasserie adverse</b> non retournée, <span class="cond">reliée</span> au lieu concerné.</div></div>
+          <div class="opt"><span class="k">C</span><div>Le Tonneau voisin du <b>Marchand</b> de la vente (<b>Vente uniquement</b>, donne le bonus de bière).</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Alimenter les marchés</h3>
+        <p>Quand tu <b>construis</b> une <b>Mine de charbon reliée à une case Marchand</b> (même sans tuile) ou <b>n'importe quelle Usine sidérurgique</b> :</p>
+        <ol class="etapes" style="margin-top:.8mm">
+          <li>Déplacer aussitôt le plus de cubes possible vers le marché, en remplissant d'abord les cases <b>les plus chères</b>.</li>
+          <li>Gagner le prix de chaque case remplie.</li>
+          <li>Dernier cube parti → <b>retourner</b> la tuile (revenu).</li>
+        </ol>
+        <p class="note">Seulement pendant l'action qui construit la tuile, jamais plus tard.</p>
+      </div>
+
+    </div>
+  </div>
+  <div class="pied">Les cubes et Tonneaux utilisés retournent toujours dans la réserve.</div>
+</section>
+
+<!-- =============================== PAGE 2 =============================== -->
+<section class="page p2">
+  <nav class="frise">
+    <div><span class="n">1</span>Mise en place</div>
+    <div class="ici"><span class="n">2</span>Un tour de jeu</div>
+    <div><span class="n">3</span>Fin de manche</div>
+    <div><span class="n">4</span>Fin des canaux</div>
+    <div><span class="n">5</span>Chemins de fer</div>
+    <div><span class="n">6</span>Fin de partie</div>
+  </nav>
+
+  <div class="section">
+    <div class="titre"><span class="n">2</span>UN TOUR DE JEU<span class="quand">chacun son tour, dans l'ordre de la piste Ordre de la manche</span></div>
+    <div class="bandeau">
+      <div class="gros">2 ACTIONS<small>1 seule à la 1re manche<br>des canaux</small></div>
+      <ul>
+        <li><b>1 action = 1 carte</b> défaussée face visible sur sa défausse (les <b>Jokers</b> retournent sur leur pile).</li>
+        <li>La <b>même action</b> peut être faite deux fois.</li>
+        <li><b>Passer</b> : défausser 1 carte par action non faite.</li>
+      </ul>
+      <ul>
+        <li>Tout l'argent dépensé va <b>sur sa tuile Personnage</b> (il fixe l'ordre du tour suivant).</li>
+        <li>Fin du tour : <b>compléter sa main à 8 cartes</b>, tant que la pioche le permet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fiche">
+    <div class="tete"><img src="pictos/act-construction.png" style="height:8.5mm"><h2>CONSTRUCTION</h2>
+      <div class="carte-req"><b>Carte appropriée</b> (voir ci-dessous)</div></div>
+    <div class="corps cols2" style="gap:3.2mm">
+      <div>
+        <div class="rub">Carte à défausser</div>
+        <ul class="puces">
+          <li><img class="carte" src="pictos/carte-lieu.png"> <b>Carte Lieu</b> : ce lieu, <b>même hors de ton réseau</b>.</li>
+          <li><img class="carte" src="pictos/carte-joker-lieu.png"> <b>Joker Lieu</b> : n'importe quel lieu, sauf les Fermes-Brasseries.</li>
+          <li><img class="carte" src="pictos/carte-industrie.png"> <b>Carte Industrie</b> : une industrie de la carte, sur un lieu <b>de ton réseau</b>.</li>
+          <li><img class="carte" src="pictos/carte-joker-industrie.png"> <b>Joker Industrie</b> : n'importe quelle industrie, sur un lieu de ton réseau.</li>
+        </ul>
+        <div class="rub">Déroulement</div>
+        <ol class="etapes">
+          <li>Prendre la tuile de ce type <b>du niveau le plus bas</b> de ton plateau.</li>
+          <li>Choisir la case : d'abord une case portant <b>uniquement</b> cette icône ; sinon une case où elle est <b>accompagnée</b> d'une autre ; sinon, construction impossible (sauf remplacement).</li>
+          <li>Payer le <b>coût</b> (à gauche de la tuile sur ton plateau) + le <b>:charbon:</b> et le <b>:fer:</b> demandés.</li>
+          <li><b>Mine / Usine sidérurgique</b> : y poser les cubes indiqués en bas à droite (→ alimenter les marchés). <b>Brasserie</b> : 1 :biere: <span class="per canal"><img src="pictos/ere-canal.png">canaux</span> · 2 :biere: <span class="per rail"><img src="pictos/ere-rail.png">chemins de fer</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="rub">Restrictions de période</div>
+        <div class="ligne-per"><span class="per canal"><img src="pictos/ere-canal.png">canaux</span><span><b>1 seule de tes tuiles par lieu</b> (d'autres joueurs peuvent y être). Tuiles marquées :ere-rail: interdites.</span></div>
+        <div class="ligne-per"><span class="per rail"><img src="pictos/ere-rail.png">chemins de fer</span><span>Plusieurs tuiles par lieu (jamais sur la même case). Tuiles marquées :ere-canal: interdites, donc tout le <b>niveau 1</b>, sauf la Céramique.</span></div>
+        <div class="rub">Remplacer une tuile (niveau supérieur, même type, coûts payés)</div>
+        <ul class="puces">
+          <li><b>La tienne</b> : n'importe quel type. Ses cubes restants vont dans la réserve.</li>
+          <li><b>Une adverse</b> : seulement <b>Mine</b> ou <b>Usine sidérurgique</b>, et seulement si <b>plus aucun cube</b> de ce type ne reste sur le plateau (tuiles <b>et</b> marché).</li>
+          <li>La tuile remplacée va dans la boîte : ni PV, ni perte de revenu.</li>
+        </ul>
+        <div class="rub">Cas particuliers</div>
+        <ul class="puces">
+          <li><b>Aucune tuile à toi sur le plateau</b> (ni Industrie ni Liaison) : une carte Industrie permet de construire <b>n'importe où</b>.</li>
+          <li><b>Fermes-Brasseries</b> (lieux sans nom) : Brasserie uniquement, avec une carte Industrie Brasserie ou un Joker Industrie. Une liaison Cannock ↔ ferme est nécessaire ; la liaison Kidderminster–Worcester relie aussi la ferme voisine.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="fiche">
+      <div class="tete"><img src="pictos/act-reseau.png" style="height:7mm"><h2>RÉSEAU</h2><div class="carte-req">N'importe quelle carte</div></div>
+      <div class="corps">
+        <p>Poser une Liaison sur un canal ou une voie <b>libre</b>, <b>adjacente à un lieu de ton réseau</b> (si tu n'as aucune tuile sur le plateau : n'importe où).</p>
+        <div class="ligne-per"><span class="per canal"><img src="pictos/ere-canal.png">canaux</span><span>Liaisons navales seulement. <b>1 liaison</b> par action : <span class="cout">3 £</span></span></div>
+        <div class="ligne-per"><span class="per rail"><img src="pictos/ere-rail.png">chemins de fer</span><span>Liaisons ferroviaires seulement.<br>
+          <b>1 liaison</b> : <span class="cout">5 £</span> + 1 :charbon:<br>
+          <b>2 liaisons</b> : <span class="cout">15 £</span> + <b>2</b> :charbon: (un par liaison) + 1 :biere: <b>venant d'une Brasserie</b> (jamais d'un Marchand)</span></div>
+        <p class="note">Liaisons posées une à une ; chacune doit être reliée à une source de charbon après pose. Une Brasserie adverse doit être reliée à la 2<sup>e</sup> liaison.</p>
+      </div>
+    </div>
+
+    <div class="fiche">
+      <div class="tete"><img src="pictos/act-vente.png"><h2>VENTE</h2><div class="carte-req">N'importe quelle carte</div></div>
+      <div class="corps">
+        <ol class="etapes">
+          <li>Choisir une de tes <b>Filatures, Manufactures ou Céramiques</b> non retournées, <b>reliée à un Marchand</b> qui affiche l'icône de cette industrie.</li>
+          <li>Fournir les :biere: demandés (en haut à droite de la tuile).</li>
+          <li><b>Retourner</b> la tuile et avancer son <b>Revenu</b> (en bas à droite).</li>
+          <li>Recommencer avec d'autres tuiles si on le souhaite (tous types).</li>
+        </ol>
+        <div class="rub">Bonus de bière du Marchand (si on utilise son Tonneau)</div>
+        <div class="bonus">
+          <div><img src="pictos/bonus-dev.png"><span><b>Gloucester</b><br>retirer 1 tuile (Développement)</span></div>
+          <div><img src="pictos/bonus-revenu.png"><span><b>Oxford</b><br>+2 cases de revenu</span></div>
+          <div><img src="pictos/bonus-pv.png"><span><b>Nottingham, Shrewsbury</b><br>PV indiqués</span></div>
+          <div><img src="pictos/bonus-argent.png"><span><b>Warrington</b><br>+5 £</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fiche">
+      <div class="tete"><img src="pictos/ampoule.png" style="height:8mm"><h2>DÉVELOPPEMENT</h2><div class="carte-req">N'importe quelle carte</div></div>
+      <div class="corps">
+        <p>Retirer <b>1 ou 2 tuiles</b> de ton plateau de joueur (dans la boîte), chacune <b>du niveau le plus bas de son type</b> ; deux types différents possibles.</p>
+        <p style="margin-top:.8mm">Coût : <b>1 :fer: par tuile</b> retirée.</p>
+        <p class="note" style="margin-top:.6mm">Interdit pour les Céramiques marquées <img class="i" src="pictos/ampoule-interdite.png">.</p>
+      </div>
+    </div>
+
+    <div class="fiche">
+      <div class="tete"><img src="pictos/act-emprunt.png"><h2>EMPRUNT</h2><div class="carte-req">N'importe quelle carte</div></div>
+      <div class="corps">
+        <p>Prendre <b>30 £</b> à la banque. Reculer son Revenu de <b>3 niveaux</b> (pas 3 cases), sur la case <b>la plus haute</b> du nouveau niveau.</p>
+        <p class="note" style="margin-top:.6mm">Interdit si le niveau passerait sous −10. Jamais remboursé.</p>
+      </div>
+    </div>
+
+    <div class="fiche">
+      <div class="tete"><img src="pictos/carte-joker-industrie.png" style="height:9mm;border-radius:1pt"><h2>PROSPECTION</h2><div class="carte-req"><b>3 cartes</b> quelconques</div></div>
+      <div class="corps">
+        <p>Défausser 3 cartes (celle de l'action + 2), puis prendre <b>1 Joker Industrie</b> et <b>1 Joker Lieu</b>.</p>
+        <p class="note" style="margin-top:.6mm">Interdit si tu as déjà un Joker en main.</p>
+      </div>
+    </div>
+
+    <div class="fiche">
+      <div class="tete"><img src="pictos/croix.png" style="height:7mm"><h2>PASSER</h2><div class="carte-req">1 carte par action</div></div>
+      <div class="corps">
+        <p>Ne rien faire, mais défausser quand même <b>une carte pour chaque action</b> non réalisée. On défausse toujours 2 cartes par tour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== PAGE 3 =============================== -->
+<section class="page">
+  <nav class="frise">
+    <div><span class="n">1</span>Mise en place</div>
+    <div><span class="n">2</span>Un tour de jeu</div>
+    <div class="ici"><span class="n">3</span>Fin de manche</div>
+    <div class="ici"><span class="n">4</span>Fin des canaux</div>
+    <div class="ici"><span class="n">5</span>Chemins de fer</div>
+    <div class="ici"><span class="n">6</span>Fin de partie</div>
+  </nav>
+
+  <div class="section">
+    <div class="titre"><span class="n">3</span>FIN DE MANCHE<span class="quand">quand tous les joueurs ont joué leur tour</span></div>
+    <div class="corps cols2">
+      <div>
+        <h3>Ordre du tour suivant</h3>
+        <ol class="etapes">
+          <li>Celui qui a <b>le moins dépensé</b> jouera <b>en premier</b>, et ainsi de suite. À égalité, ces joueurs gardent leur ordre relatif.</li>
+          <li>Replacer les tuiles Personnage dans ce nouvel ordre.</li>
+          <li>Rendre à la banque tout l'argent posé sur les tuiles Personnage.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Revenu <img src="pictos/revenu.png" style="height:4mm"></h3>
+        <ul class="puces">
+          <li>Chacun <b>reçoit</b> son niveau de revenu (la pièce voisine de son marqueur), ou le <b>paie</b> s'il est négatif.</li>
+          <li><b>Pas de revenu</b> à la fin de la toute dernière manche de la partie.</li>
+        </ul>
+        <div class="attention"><b>Dette impossible à payer :</b> retirer du plateau ses tuiles <b>Industrie</b> (jamais les Liaisons) contre la <b>moitié de leur coût</b>, arrondie à l'inférieur, en s'arrêtant dès que la dette est couverte (le surplus est gardé). S'il manque encore de l'argent : <b>−1 PV par £</b> manquante.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="titre"><span class="n">4</span>FIN DE LA PÉRIODE DES CANAUX<span class="quand">quand la pioche et toutes les mains sont vides</span></div>
+    <div class="corps cols2">
+      <div>
+        <h3>Décompte</h3>
+        <ol class="etapes">
+          <li><b>Liaisons</b> : chaque Liaison rapporte <b>1 PV par icône</b> <img class="i p" src="pictos/liaison-hex.png"> dans les deux lieux qu'elle relie. <b>Retirer</b> chaque Liaison une fois comptée.</li>
+          <li><b>Industries retournées</b> : PV inscrits en bas à gauche de chaque tuile retournée (haut noir). Les tuiles non retournées ne rapportent rien.</li>
+        </ol>
+        <p class="note">Au-delà de 100 PV, faire un deuxième tour de la piste.</p>
+      </div>
+      <div>
+        <h3>Préparer les chemins de fer</h3>
+        <ol class="etapes" start="3" style="counter-reset:e 2">
+          <li>Retirer du <b>plateau central</b> toutes les tuiles Industrie de <b>niveau 1</b> (dans la boîte). Le niveau 2 et plus <b>reste</b>.</li>
+          <li>Remettre 1 :biere: sur chaque case Tonneau vide voisine d'une tuile Marchand.</li>
+          <li>Mélanger toutes les défausses (<b>retourner la carte face cachée</b> !) pour refaire la pioche. Chacun pioche <b>8 cartes</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="titre"><span class="n">5</span>PÉRIODE DES CHEMINS DE FER<span class="quand">mêmes règles, avec ces changements</span></div>
+    <div class="corps">
+      <div class="cols2">
+        <ul class="puces">
+          <li><b>2 actions dès la première manche.</b></li>
+          <li><b>Construction</b> : plusieurs de tes tuiles sur un même lieu ; tuiles :ere-canal: interdites (tout le niveau 1, sauf la Céramique) ; une Brasserie reçoit <b>2</b> :biere:.</li>
+        </ul>
+        <ul class="puces">
+          <li><b>Réseau</b> : Liaisons ferroviaires uniquement. 1 liaison : <span class="cout">5 £</span> + 1 :charbon:. 2 liaisons : <span class="cout">15 £</span> + 2 :charbon: + 1 :biere: d'une Brasserie.</li>
+          <li>Les industries de niveau 2 et plus construites pendant les canaux et retournées <b>marqueront une seconde fois</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="titre"><span class="n">6</span>FIN DE PARTIE ET VICTOIRE<span class="quand">fin de la période des chemins de fer</span></div>
+    <div class="corps cols2">
+      <div>
+        <p>Décompte identique à la fin des canaux (<b>Liaisons</b>, puis <b>industries retournées</b>), sans revenu à la dernière manche.</p>
+        <ol class="etapes" style="margin-top:1mm">
+          <li>Le plus de <b>PV</b> l'emporte.</li>
+          <li>À égalité : le <b>revenu</b> le plus haut.</li>
+          <li>Puis : le plus d'<b>argent</b>. Sinon, victoire partagée.</li>
+        </ol>
+      </div>
+      <div class="encart">
+        <h3>Partie d'introduction</h3>
+        <p>La partie s'arrête après le décompte des <b>canaux</b>, puis chacun ajoute :</p>
+        <ul class="puces" style="margin-top:.6mm">
+          <li><b>1 PV par 4 £</b> possédées (15 PV au plus) ;</li>
+          <li>autant de PV que son <b>niveau de revenu</b> (perte si négatif) ;</li>
+          <li>les PV de ses tuiles retournées de <b>niveau 2 et plus</b>, une seconde fois.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="titre">À NE PAS OUBLIER</div>
+    <div class="corps cols2">
+      <ul class="puces">
+        <li>Le <b>charbon</b> du marché exige d'être relié à un Marchand :liaison: ; le <b>fer</b>, jamais.</li>
+        <li>Ta propre Brasserie fournit de la bière <b>sans être reliée</b> ; celle d'un adversaire doit l'être.</li>
+        <li>Construire sur un lieu <b>hors de ton réseau</b> n'est possible qu'avec la <b>carte de ce lieu</b> ou un <b>Joker Lieu</b>.</li>
+        <li>Les cubes ne se vendent au marché <b>qu'au moment de la construction</b> de la Mine ou de l'Usine.</li>
+      </ul>
+      <ul class="puces">
+        <li>Emprunter n'est pas grave : le revenu ne rapporte <b>aucun PV</b> en fin de partie.</li>
+        <li>Une industrie de niveau 2 construite tôt pendant les canaux rapporte <b>deux fois</b> ses PV.</li>
+        <li>Construis une Mine et une Usine sidérurgique pendant les canaux, ou développe-les : leur niveau 1 est interdit ensuite.</li>
+        <li>Pendant les chemins de fer, relie ton réseau à des <b>Mines de charbon</b>, ou construis-en une.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="titre">LÉGENDE DES PICTOS</div>
+    <div class="corps legende">
+      <div><img src="pictos/charbon.png" style="height:4.5mm"><span>Cube de charbon</span></div>
+      <div><img src="pictos/fer.png" style="height:4.5mm"><span>Cube de fer</span></div>
+      <div><img src="pictos/biere.png"><span>Tonneau de bière</span></div>
+      <div><img src="pictos/piece5.png"><span>Argent (£)</span></div>
+      <div><img src="pictos/pv4.png"><span>Points de victoire</span></div>
+      <div><img src="pictos/revenu3.png"><span>Avance du revenu (en cases)</span></div>
+      <div><img src="pictos/liaison.png" style="height:4mm"><span>Marchand : lieu de vente et accès au marché du charbon</span></div>
+      <div><img src="pictos/liaison-hex.png" style="height:5mm"><span>1 PV par Liaison adjacente en fin de période</span></div>
+      <div><img src="pictos/ere-canal.png" style="height:5mm"><span>Tuile constructible pendant les canaux seulement</span></div>
+      <div><img src="pictos/ere-rail.png" style="height:5mm"><span>Tuile constructible pendant les chemins de fer seulement</span></div>
+    </div>
+  </div>
+
+  <div class="pied">Aide de jeu non officielle et gratuite, d'après l'aide de jeu de DCDP et la règle française de Brass : Birmingham.<br>
+    Jeu de Gavan Brown, Matt Tolman et Martin Wallace, édité par Roxley Games et Funforge. Pictos et illustrations © Roxley Games.</div>
+</section>
+
+<script>
+/* :nom: → picto en ligne */
+const pictos={charbon:'charbon',fer:'fer',biere:'biere',piece1:'piece1',piece5:'piece5',piece15:'piece15',
+  liaison:'liaison','ere-canal':'ere-canal','ere-rail':'ere-rail',pv:'pv',revenu:'revenu'};
+const re=/:([a-z0-9-]+):/g;
+const walk=n=>{
+  if(n.nodeType===3){
+    if(!re.test(n.nodeValue))return; re.lastIndex=0;
+    const span=document.createElement('span');
+    span.innerHTML=n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,(m,k)=>pictos[k]?`<img class="i${/^ere|liaison/.test(k)?' p':''}" src="pictos/${pictos[k]}.png" alt="${k}">`:m);
+    n.replaceWith(...span.childNodes);
+  } else if(n.nodeType===1 && n.tagName!=='SCRIPT') [...n.childNodes].forEach(walk);
+};
+walk(document.body);
+</script>
+</body>
+</html>
