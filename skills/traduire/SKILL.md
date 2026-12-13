@@ -44,6 +44,8 @@ un livret à problème est mis de côté et signalé.
    - **Jeu japonais** : fiche Tokyo Game Market et manuel de l'auteur avant le spec ; règle traduite ou de fan :
      comparer à l'original — `references/source.md`.
    - **Scan** : demander le rendu (recouvrir / côte à côte / recomposer) → `references/scan.md`.
+     **Photos** d'un livret papier (ou scan plié, de travers) : d'abord la skill `remise-a-plat`, puis traduire
+     le PDF propre qu'elle produit.
    - **Version anglaise aussi** : une seule spec, textes `X("français", "english")` (en-tête des modèles) ;
      `LANGUE=en` construit et relit l'anglais, `livrer.py` livre `<nom>_EN.pdf`.
    La suite concerne les livrets à texte.

@@ -62,6 +62,9 @@ flowchart LR
 - Conserve la mise en page : polices de remplacement choisies et mesurées, accents complets, icônes dans le texte.
 - Gère les livrets **scannés** : lecture automatique, puis texte traduit posé sur le scan, ou livret recomposé à neuf
   pour un scan froissé.
+- Pour un livret papier **photographié** (plié, posé sur une table) : la skill
+  [`remise-a-plat`](skills/remise-a-plat/SKILL.md) en fait d'abord un PDF propre — feuille détourée, lignes de texte
+  redressées, plis et ombres effacés, papier blanc, couleurs gardées — qui sert ensuite d'original.
 - Signale un livret d'au moins **10 Mo** (limite Discord) et propose alors une **version allégée**, le livret en
   pleine qualité restant intact.
 - Produit à la demande une **version économe en encre** d'un livret à fond sombre : même mise en page, fond blanc,
@@ -113,6 +116,7 @@ Créez un dossier `A traduire` dans votre ludothèque, ouvrez Claude Code dans l
 | [Claude Code](https://code.claude.com) avec la gestion des plugins | tout | oui |
 | Python 3 + `pymupdf`, `fonttools`, `lxml` | lire et écrire les PDF, polices, pages web | oui |
 | `pyspellchecker` | contrôle d'orthographe de la relecture | non |
+| `opencv-python-headless` (et numpy) | remise au propre et à plat de photos de livrets (`remise-a-plat`) | pour les photos |
 | Google Chrome ou Microsoft Edge | mise en PDF des pages web (profil temporaire, votre navigateur n'est pas touché) | pour les règles en ligne |
 | Extension **Claude in Chrome** | onglet « Files » de BoardGameGeek, télécharger un fichier qui demande d'être connecté | conseillé |
 | Clé de l'API BoardGameGeek (gratuite, sur boardgamegeek.com) | trouver le jeu sur BGG (recherche, fiche Discord) : `BGG_TOKEN`, ou la clé enregistrée dans l'app Règles de jeu | conseillé |
@@ -173,6 +177,7 @@ Les skills se déclenchent seules d'après votre demande ; les commandes directe
 | « Dans Merge Take, remplace "la plus forte" par "de plus haute valeur" » | correction d'une traduction déjà livrée |
 | « Ce livret est tout noir, je vais l'imprimer » | version économe en encre, en plus du livret normal |
 | « Il est trop lourd pour Discord » | version allégée sous 10 Mo, le livret d'origine étant conservé |
+| « Remets au propre ces deux photos du livret » | feuilles détourées, mises à plat et blanchies, un PDF propre |
 | « Fais les cartes à glisser de Stich-Meister » | bandes traduites à glisser dans les sleeves, `<Jeu>_paste-up_FR.pdf` |
 | « Fais la fiche Discord de The Good Farmer » | fiche du salon Golden Meeple dans `_outils/<Jeu>/fiche/`, prête à coller |
 
@@ -195,6 +200,7 @@ Guides complets : [rechercher](skills/rechercher/README.md#utilisation) ·
 | `rechercher` | skill | trouve et télécharge le livret | celui de la session |
 | `traduire` | skill | traduit et met en page | celui de la session |
 | `paste-up` | skill | traduit le texte des cartes en bandes à glisser dans les sleeves | celui de la session |
+| `remise-a-plat` | skill | remet au propre et à plat des photos de feuilles, en PDF | celui de la session |
 | `fiche-discord` | skill | prépare la fiche du jeu pour un forum Discord (Golden Meeple) | celui de la session |
 | `regles-jeu:relecteur-texte` | agent | relit la traduction (contresens, oublis, vocabulaire, fautes) | Sonnet |
 | `regles-jeu:relecteur-visuel` | agent | compare chaque page à l'original | Sonnet |
@@ -206,6 +212,7 @@ skills/
 ├── rechercher/   SKILL.md, references/ (cas particuliers), scripts/ (Game Market, téléchargement, pages web)
 ├── traduire/     SKILL.md, references/, scripts/ (préparation, construction, contrôles, livraison), exemples/
 ├── paste-up/     README.md, SKILL.md, references/ (photos), scripts/ (moteur paste_up.py)
+├── remise-a-plat/ SKILL.md, scripts/ (remise_a_plat.py, aplanir.py ; OpenCV)
 └── fiche-discord/ SKILL.md, references/ (webhook), scripts/ (boutique Golden Meeple, webhook)
 CHANGELOG.md      historique des versions
 ```

@@ -23,6 +23,11 @@ retirer `build.py` (sinon `livrer.py` le prend pour moteur).
   couleurs, sans aucune image du scan — `recomposer.md`. **À recommander pour un scan papier** (plié, froissé,
   photographié) : recouvrir y laisse plis et aplats visibles. « Recouvrir » reste le bon choix pour une image
   numérique propre (livret publié en images par l'auteur).
+- **Photos ou scan papier de travers** (feuille pliée, gondolée, posée sur une table) : **avant de choisir**,
+  la remettre au propre et à plat avec la skill `remise-a-plat` (feuille détourée, lignes de texte redressées,
+  plis et ombres effacés, papier blanc) ; le PDF obtenu devient le livret d'origine. Sur ce PDF, « recouvrir »
+  redevient possible (fond blanc uni, lignes droites) ; « recomposer » reste le plus propre si le livret est
+  très abîmé (reflets, déchirures).
 - **Version anglaise** demandée aussi : la même spec, textes `X("français", "english")` (voir l'en-tête de
   `spec_scan_modele.py`) ; `LANGUE=en python -X utf8 scan.py sortie_en.pdf`, livrée par `livrer.py`.
 

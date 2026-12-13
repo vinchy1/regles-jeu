@@ -3,6 +3,18 @@
 Toutes les évolutions notables du plugin. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 numérotation [sémantique](https://semver.org/lang/fr/).
 
+## [Non publié]
+### Ajouté
+- Skill **`remise-a-plat`** : remet au propre et à plat des photos de feuilles (livret de règles plié, posé sur une
+  table) et en fait un PDF, une page par photo. Feuille trouvée seule (papier teinté compris), bords suivis même
+  courbes, **mise à plat d'après les lignes de texte**, filets et marges (les plis penchent et font onduler
+  l'intérieur de la feuille), ombres et plis effacés, papier blanc, couleurs imprimées gardées, restes du plan de
+  travail blanchis ; format A4 / A5 / A3 / letter / auto, coins à la main en secours, images de contrôle.
+  Moteur `scripts/remise_a_plat.py` + `aplanir.py` ; nécessite `opencv-python-headless`. Essayé sur les photos du
+  livret de Dungeon & 5 Tribes (Volltreffer) : écart moyen des lignes à l'horizontale ramené d'environ 2 px à 0,7 px.
+- `traduire` : photos d'un livret papier → d'abord `remise-a-plat`, puis traduction du PDF propre
+  (`SKILL.md`, `references/scan.md`, `references/recomposer.md`).
+
 ## [1.8.0] — 2026-12-01
 ### Ajouté
 - Skill **`paste-up`** : les « cartes à glisser », bandes traduites à imprimer, découper et glisser dans la sleeve

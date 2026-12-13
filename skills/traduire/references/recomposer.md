@@ -4,6 +4,8 @@ Troisième rendu pour un **scan** (à proposer avec « recouvrir » et « côte 
 rendu possible quand l'original n'est pas réutilisable. À recommander pour un **scan papier de mauvaise qualité**
 (livret plié, froissé, photographié de travers) : recouvrir y laisse des aplats et des plis visibles, et
 l'utilisateur a préféré une page propre (CMYK : « je veux bien un fond noir, mais pas l'image scannée »).
+Photos d'un livret papier : d'abord la skill `remise-a-plat` (PDF propre et plat, qui sert d'original) ; on y lit
+le texte et on y découpe les illustrations bien plus facilement que sur les photos (Volltreffer / Dungeon & 5 Tribes).
 
 ## Principe
 On réécrit tout le livret : même format, même découpage (volets d'un dépliant, colonnes), mêmes couleurs de fond
