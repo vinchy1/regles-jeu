@@ -3,7 +3,7 @@
 Toutes les évolutions notables du plugin. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 numérotation [sémantique](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [1.9.0] — 2026-12-14
 ### Ajouté
 - Skill **`remise-a-plat`** : remet au propre et à plat des photos de feuilles (livret de règles plié, posé sur une
   table) et en fait un PDF, une page par photo. Feuille trouvée seule (papier teinté compris), bords suivis même
@@ -14,6 +14,11 @@ numérotation [sémantique](https://semver.org/lang/fr/).
   livret de Dungeon & 5 Tribes (Volltreffer) : écart moyen des lignes à l'horizontale ramené d'environ 2 px à 0,7 px.
 - `traduire` : photos d'un livret papier → d'abord `remise-a-plat`, puis traduction du PDF propre
   (`SKILL.md`, `references/scan.md`, `references/recomposer.md`).
+- `traduire` : **mode solo, variante, FAQ… d'un jeu déjà dans la ludothèque** rangés avec le jeu de base. Outils à
+  part (`_outils/<Jeu> - <Mode>`, un livret par dossier d'outils) et, dans leur `NOTES.md`,
+  `- Dossier du jeu : <Jeu>` (`livrer.py` livre dans ce dossier existant, au lieu de créer `<Jeu> - <Mode>/`) et
+  `- Nature : mode solo` (l'app le montre dans « Autres documents », pas comme règles) — vu sur le Mautoma de
+  The Great Zimbabwe, livré dans un faux jeu « The Great Zimbabwe - Mautoma » (`references/dossiers.md`).
 
 ### Modifié
 - `remise-a-plat` : mise à plat plus fine, qui suit les **plis**. Grille deux fois plus fine (un nœud tous les
@@ -22,8 +27,7 @@ numérotation [sémantique](https://semver.org/lang/fr/).
   système creux résolu par ses équations normales. Écart moyen des lignes à l'horizontale
   (point le plus haut - point le plus bas, à 200 dpi) : Sweets in Wonderland (feuille pliée) 2,0 → 1,8 px au recto,
   1,9 → 1,4 px au verso, où la colonne de droite n'est plus remontée d'environ 20 px ; Volltreffer 3,0 → 2,4 px et
-  4,4 → 3,3 px. Un peu
-  plus lent (environ 10 s par page).
+  4,4 → 3,3 px. Un peu plus lent (environ 10 s par page).
 
 ## [1.8.0] — 2026-12-01
 ### Ajouté

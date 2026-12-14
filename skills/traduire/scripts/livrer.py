@@ -24,7 +24,10 @@ pour un livret à texte.
 Avec --pdf (traduction faite sans spec.py : page web recréée en HTML, livret recomposé à neuf…) : étapes 1, 4 et 5
 seulement, avec les PDF donnés (--pdf-en : version anglaise, --pdf-encre : version économe en encre) et le Type
 donné à l'index (défaut « recréé »).
-N'écrase jamais un fichier existant dans le dossier du jeu sans --remplacer."""
+N'écrase jamais un fichier existant dans le dossier du jeu sans --remplacer.
+Mode solo, variante, FAQ de fan… d'un jeu qui a déjà son dossier et ses outils : outils à part
+(« _outils/<Jeu> - <Mode> », un livret par dossier d'outils) et, dans leur NOTES.md, « - Dossier du jeu : <Jeu> » —
+la livraison se fait alors dans <Ludothèque>/<Jeu>/ (dossier existant), la ligne d'index garde le nom des outils."""
 import ast, datetime, filecmp, hashlib, json, os, re, shutil, subprocess, sys
 
 HEADER = """# Index des livrets traduits (plugin regles-jeu, skill traduire)
@@ -218,14 +221,31 @@ def from_notes(notes, key):
     return m.group(1).strip() if m else None
 
 
+def dossier_du_jeu(tools, ludo):
+    """Dossier de jeu où livrer : celui que nomme « - Dossier du jeu : <Jeu> » dans NOTES.md (mode solo, variante…
+    traduits avec leurs propres outils « _outils/<Jeu> - <Mode> » mais rangés avec le jeu de base), sinon celui du
+    nom des outils. Le dossier nommé doit exister : une faute de frappe ne crée pas un faux jeu."""
+    notes = os.path.join(tools, "NOTES.md")
+    texte = open(notes, encoding="utf8").read() if os.path.isfile(notes) else ""
+    m = re.search(r"^\s*[-*]?\s*\**dossier du jeu\**\s*:\s*\**`?([^`*\n]+?)`?\**\s*$", texte, re.I | re.M)
+    if not m:
+        return os.path.join(ludo, os.path.basename(tools))
+    nom = m.group(1).strip().rstrip("/\\")
+    target = os.path.join(ludo, nom)
+    if nom in ("A traduire", "_outils", "_partage") or os.path.dirname(nom) or not os.path.isdir(target):
+        fail(f"« Dossier du jeu : {nom} » (NOTES.md) : ce dossier de jeu n'existe pas dans {ludo}")
+    print(f"livraison dans le dossier du jeu « {nom} » (NOTES.md)")
+    return target
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     tools = os.path.abspath(sys.argv[1])
     spec_path = os.path.join(tools, "spec.py")
-    jeu = os.path.basename(tools)
+    jeu = os.path.basename(tools)  # nom des outils : ligne de l'index, origine.json
     ludo = os.path.dirname(os.path.dirname(tools))
-    target = os.path.join(ludo, jeu)
+    target = dossier_du_jeu(tools, ludo)
     replace = "--remplacer" in sys.argv
     if "--pdf" in sys.argv:
         return livrer_pdf(tools, jeu, ludo, target, replace)

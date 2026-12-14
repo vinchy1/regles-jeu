@@ -47,6 +47,16 @@ jour `SRC` dans `spec.py`, la ligne d'index et `NOTES.md`.
 - le jeu de base a déjà son dossier : s'en servir, comme ci-dessus ;
 - dans les deux cas, `NOTES.md` : le dire dans « Sources », avec le lien BoardGameGeek **de l'extension** (pas celui
   du jeu de base).
+**Mode solo, variante, FAQ, scénarios… d'un jeu qui a déjà son dossier** (ex. le Mautoma, mode solo de fan de
+The Great Zimbabwe) : ce n'est pas un jeu à part, ses livrets vont **dans le dossier du jeu de base**, mais ses
+outils restent à part, un livret par dossier d'outils :
+- outils : `_outils/<Jeu> - <Mode>` (« The Great Zimbabwe - Mautoma ») — passer ce nom à `preparer.py` ;
+- dans leur `NOTES.md`, deux lignes, avant `livrer.py` :
+  `- Dossier du jeu : <Jeu>` (dossier existant : `livrer.py` y livre au lieu de créer `<Jeu> - <Mode>/`) et
+  `- Nature : mode solo` (ou `variante`, `FAQ`, `scénarios`, `aide de jeu`… : l'app le range dans « Autres
+  documents » et ne s'en sert pas comme règles du jeu) ;
+- la ligne d'index garde le nom des outils. L'app rattache ces livrets au jeu par la ligne `SRC` de `spec.py`.
+Une **extension** vendue à part (fiche BoardGameGeek à elle) n'est pas concernée : voir ci-dessus.
 `preparer.py` signale « EXTENSION ? » quand le texte parle plusieurs fois d'une extension et du jeu de base. C'est
 un indice (une règle de base peut citer ses extensions) : vérifier sur la planche. Nom à corriger : supprimer le
 dossier d'outils que `preparer.py` vient de créer (il n'y a rien d'autre dedans), puis le relancer avec le bon nom.

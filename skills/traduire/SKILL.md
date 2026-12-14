@@ -40,6 +40,9 @@ un livret à problème est mis de côté et signalé.
    - **Extension** : le livret d'une extension ne prend jamais le nom du jeu de base seul : `<Jeu> - <Extension>`
      (« Heaven & Ale - Kegs & More »), ou le dossier du jeu de base s'il est déjà dans la ludothèque. Regarder la
      couverture **avant** de lancer `preparer.py` ; « EXTENSION ? » dans son résumé → `references/dossiers.md`.
+   - **Mode solo, variante, FAQ… d'un jeu déjà dans la ludothèque** (Mautoma de The Great Zimbabwe) : outils
+     `_outils/<Jeu> - <Mode>`, livrets dans le dossier du jeu de base grâce à `- Dossier du jeu : <Jeu>` et
+     `- Nature : mode solo` dans `NOTES.md` → `references/dossiers.md`. Jamais un dossier de jeu `<Jeu> - <Mode>/`.
    - `NOTES.md` déjà présente (skill rechercher) : réutiliser ses liens.
    - **Jeu japonais** : fiche Tokyo Game Market et manuel de l'auteur avant le spec ; règle traduite ou de fan :
      comparer à l'original — `references/source.md`.
