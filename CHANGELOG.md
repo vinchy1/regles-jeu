@@ -15,6 +15,16 @@ numérotation [sémantique](https://semver.org/lang/fr/).
 - `traduire` : photos d'un livret papier → d'abord `remise-a-plat`, puis traduction du PDF propre
   (`SKILL.md`, `references/scan.md`, `references/recomposer.md`).
 
+### Modifié
+- `remise-a-plat` : mise à plat plus fine, qui suit les **plis**. Grille deux fois plus fine (un nœud tous les
+  40 px), lissage relâché le long des rangées et colonnes où la feuille casse net (plis horizontaux et
+  verticaux), lignes repérées au centre du corps des lettres (les jambages ne font plus sautiller les mots) ;
+  système creux résolu par ses équations normales. Écart moyen des lignes à l'horizontale
+  (point le plus haut - point le plus bas, à 200 dpi) : Sweets in Wonderland (feuille pliée) 2,0 → 1,8 px au recto,
+  1,9 → 1,4 px au verso, où la colonne de droite n'est plus remontée d'environ 20 px ; Volltreffer 3,0 → 2,4 px et
+  4,4 → 3,3 px. Un peu
+  plus lent (environ 10 s par page).
+
 ## [1.8.0] — 2026-12-01
 ### Ajouté
 - Skill **`paste-up`** : les « cartes à glisser », bandes traduites à imprimer, découper et glisser dans la sleeve

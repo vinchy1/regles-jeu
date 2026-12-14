@@ -63,8 +63,12 @@ skill, puis `traduire` sur le PDF propre, qui devient le livret d'origine.
 1. Feuille trouvée sur la photo (plus grande zone claire, canal le plus clair pour qu'un papier teinté
    compte), puis bords affinés sur le saut fond → papier, en suivant leurs courbes.
 2. Redressement : homographie sur les 4 coins + correction des bords courbes.
-3. Mise à plat (`aplanir.py`, 3 passes) : champ de déplacement lisse pour que lignes de texte et filets
-   deviennent horizontaux, débuts de lignes alignés et filets verticaux verticaux ; bords de page fixes.
+3. Mise à plat (`aplanir.py`, 3 passes) : champ de déplacement sur une grille fine (un nœud tous les 40 px)
+   pour que lignes de texte et filets deviennent horizontaux, débuts de lignes alignés et filets verticaux
+   verticaux ; bords de page fixes. Lignes repérées au centre du corps des lettres (les jambages ne comptent
+   pas). **Plis** : là où toute une rangée (pli horizontal) ou toute une colonne (pli vertical) de la grille
+   casse net, le lissage y est relâché, pour que la correction plie au pli au lieu d'étaler la cassure sur les
+   lignes voisines ; jamais un point isolé (sinon les mots sautilleraient).
 4. Nettoyage : fond du papier estimé (fermeture morphologique) et divisé → plis et ombres effacés ; fond
    teinté (dégradé rose, mauve) estimé sur le canal le plus clair pour garder sa couleur ; encre et aplats
    sombres jamais éclaircis ; balance des blancs, niveaux, léger renfort de netteté ; restes du plan de
@@ -73,6 +77,8 @@ skill, puis `traduire` sur le PDF propre, qui devient le livret d'origine.
 
 ## Limites (à dire à l'utilisateur quand elles se voient)
 - La finesse reste celle de la photo ; un reflet efface le texte dessous (pâle, non récupérable).
+- Une feuille très pliée perd souvent son encre le long des plis (lettres craquelées, coupées par un trait
+  blanc) : c'est l'usure du papier, visible aussi au scanner, pas un défaut du nettoyage.
 - Les traînées de pli peuvent rester très légèrement grises.
 - Sans texte (illustration pleine page), seule la mise à plat par les bords s'applique.
 - Fond aussi clair et lisse que le papier (table blanche) : détection difficile → `--coins`.

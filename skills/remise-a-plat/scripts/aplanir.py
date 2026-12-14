@@ -32,7 +32,10 @@ def lignes(img, dbg=None):
             m = sub[:, b:b + 16]
             if m.sum() < 8:
                 continue
-            r = np.nonzero(m.any(1))[0]
+            # centre du corps des lettres (hauteur d'x) : rangées les plus encrées ; les jambages (l, d, g, p),
+            # peu encrés, ne le déplacent pas
+            cnt = m.sum(1)
+            r = np.nonzero(cnt >= 0.5 * cnt.max())[0]
             xs.append(x + b + 8); ys.append(y + (r[0] + r[-1]) / 2)
         if len(xs) < 6:
             continue
@@ -108,63 +111,103 @@ def groupes_gauche(L, tol=7, dy=90):
     return [g for g in grp if len(g) >= 3]
 
 
-def champ(L, W, H, V=(), nx=21, ny=30, lam=1.5, rot=1.0, bord=20.0):
+def champ(L, W, H, V=(), pas=40.0, lam=1.5, rot=1.0, bord=20.0, plis=3):
+    """Champ de déplacement sur une grille fine (un nœud tous les `pas` px). Le lissage (différences secondes)
+    est robuste : après une première résolution, les endroits où la feuille casse net (plis) voient leur
+    lissage relâché (moindres carrés repondérés, `plis` tours), pour que la correction puisse plier là aussi
+    au lieu d'étaler la cassure sur les lignes voisines. Système creux, résolu par ses équations normales."""
+    nx = max(4, int(round(W / pas)) + 1); ny = max(4, int(round(H / pas)) + 1)
     gx = np.linspace(0, W, nx); gy = np.linspace(0, H, ny)
     N = nx * ny
     sx = gx[1] - gx[0]; sy = gy[1] - gy[0]
-
-    def base(x, y):
-        fx = np.clip(x / sx, 0, nx - 1.0001); fy = np.clip(y / sy, 0, ny - 1.0001)
-        i = int(fx); j = int(fy); u = fx - i; v = fy - j
-        return [(j * nx + i, (1 - u) * (1 - v)), (j * nx + i + 1, u * (1 - v)),
-                ((j + 1) * nx + i, (1 - u) * v), ((j + 1) * nx + i + 1, u * v)]
-
     G = groupes_gauche(L)
     nl = len(L); ng = len(G); nvt = len(V)
     # inconnues : f (N), g (N), Y_i (nl), X_j (ng), X des filets verticaux (nvt)
     nv = 2 * N + nl + ng + nvt
-    rows = []; rhs = []
 
-    def eq(coefs, b, w=1.0):
-        r = np.zeros(nv)
-        for k, c in coefs:
-            r[k] += c * w
-        rows.append(r); rhs.append(b * w)
+    def bases(x, y):
+        """Indices et poids bilinéaires (4 nœuds) de points (tableaux)."""
+        fx = np.clip(np.asarray(x, float) / sx, 0, nx - 1.0001); fy = np.clip(np.asarray(y, float) / sy, 0, ny - 1.0001)
+        i = fx.astype(int); j = fy.astype(int); u = fx - i; v = fy - j
+        k = j * nx + i
+        return np.stack([k, k + 1, k + nx, k + nx + 1], 1), np.stack([(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v], 1)
+
+    # équations (une ligne par équation, au plus 5 termes) : indices, coefficients, second membre, poids
+    I, C, B, Wt = [], [], [], []
+
+    def ajoute(idx, co, b, w):
+        idx = np.atleast_2d(idx); co = np.atleast_2d(co).astype(float)
+        if idx.shape[1] < 5:
+            p = 5 - idx.shape[1]
+            idx = np.hstack([idx, np.zeros((len(idx), p), int)]); co = np.hstack([co, np.zeros((len(co), p))])
+        I.append(idx); C.append(co)
+        B.append(np.broadcast_to(np.asarray(b, float), (len(idx),)).copy())
+        Wt.append(np.broadcast_to(np.asarray(w, float), (len(idx),)).copy())
 
     for i, (xs, ys, x0, y0) in enumerate(L):
-        for x, y in zip(xs, ys):
-            eq(base(x, y) + [(2 * N + i, 1.0)], y)
+        k, c = bases(xs, ys)
+        ajoute(np.hstack([k, np.full((len(xs), 1), 2 * N + i)]), np.hstack([c, np.ones((len(xs), 1))]), ys, 1.0)
     for j, g in enumerate(G):
-        for i in g:
-            x0, y0 = L[i][2], L[i][3]
-            eq([(N + k, c) for k, c in base(x0, y0)] + [(2 * N + nl + j, 1.0)], x0, 1.5)
+        x0 = np.array([L[i][2] for i in g]); y0 = np.array([L[i][3] for i in g])
+        k, c = bases(x0, y0)
+        ajoute(np.hstack([N + k, np.full((len(g), 1), 2 * N + nl + j)]), np.hstack([c, np.ones((len(g), 1))]), x0, 1.5)
     for j, (xs, ys) in enumerate(V):
-        for x, y in zip(xs, ys):
-            eq([(N + k, c) for k, c in base(x, y)] + [(2 * N + nl + ng + j, 1.0)], x)
-    # bords
-    for a in range(nx):
-        eq([(0 * ny + a, 1.0)], 0, bord); eq([((ny - 1) * nx + a, 1.0)], 0, bord)
-    for b in range(ny):
-        eq([(N + b * nx, 1.0)], 0, bord); eq([(N + b * nx + nx - 1, 1.0)], 0, bord)
-    # ancrage léger (pas de glissement des zones sans texte), lissage (différences secondes), rotation
-    for k in range(2 * N):
-        eq([(k, 1.0)], 0, 0.03)
+        k, c = bases(xs, ys)
+        ajoute(np.hstack([N + k, np.full((len(xs), 1), 2 * N + nl + ng + j)]), np.hstack([c, np.ones((len(xs), 1))]), xs, 1.0)
+    # bords : f nul en haut et en bas, g nul à gauche et à droite (déjà redressés sur les bords de la feuille)
+    a = np.arange(nx); b = np.arange(ny)
+    for k in (a, (ny - 1) * nx + a, N + b * nx, N + b * nx + nx - 1):
+        ajoute(k[:, None], np.ones((len(k), 1)), 0, bord)
+    # ancrage léger (pas de glissement des zones sans texte)
+    k = np.arange(2 * N)
+    ajoute(k[:, None], np.ones((len(k), 1)), 0, 0.03)
+    # rotation : une rotation locale qui penche les lignes penche aussi les verticales (dg/dy = -df/dx)
+    A2, B2 = np.meshgrid(np.arange(nx - 1), np.arange(ny - 1)); k = (B2 * nx + A2).ravel()
+    ajoute(np.stack([N + k + nx, N + k, k + 1, k], 1), np.tile([1 / sy, -1 / sy, 1 / sx, -1 / sx], (len(k), 1)), 0, rot * sx)
+    n_fixe = sum(len(x) for x in I)
+    # lissage : différences secondes de f et g, le long de x et de y (pondérées à part : relâchées aux plis)
+    lis = []
     for o in (0, N):
-        for b in range(ny):
-            for a in range(1, nx - 1):
-                k = o + b * nx + a
-                eq([(k - 1, 1), (k, -2), (k + 1, 1)], 0, lam)
-        for b in range(1, ny - 1):
-            for a in range(nx):
-                k = o + b * nx + a
-                eq([(k - nx, 1), (k, -2), (k + nx, 1)], 0, lam)
-    for b in range(ny - 1):
-        for a in range(nx - 1):
-            k = b * nx + a
-            # dg/dy = -df/dx
-            eq([(N + k + nx, 1 / sy), (N + k, -1 / sy), (k + 1, 1 / sx), (k, -1 / sx)], 0, rot * sx)
-    A = np.array(rows); bb = np.array(rhs)
-    sol = np.linalg.lstsq(A, bb, rcond=None)[0]
+        A2, B2 = np.meshgrid(np.arange(1, nx - 1), np.arange(ny)); k = o + (B2 * nx + A2).ravel()
+        lis.append(np.stack([k - 1, k, k + 1], 1))
+        A2, B2 = np.meshgrid(np.arange(nx), np.arange(1, ny - 1)); k = o + (B2 * nx + A2).ravel()
+        lis.append(np.stack([k - nx, k, k + nx], 1))
+    lis = np.vstack(lis)
+    lis_c = np.tile([1.0, -2.0, 1.0], (len(lis), 1))
+    I0 = np.vstack(I); C0 = np.vstack(C); B0 = np.concatenate(B); W0 = np.concatenate(Wt)
+
+    def resout(wl):
+        Ia = np.vstack([I0, np.hstack([lis, np.zeros((len(lis), 2), int)])])
+        Ca = np.vstack([C0, np.hstack([lis_c, np.zeros((len(lis), 2))])])
+        w = np.concatenate([W0, wl]); bb = np.concatenate([B0, np.zeros(len(lis))])
+        Cw = Ca * w[:, None]
+        AtA = np.zeros((nv, nv)); Atb = np.zeros(nv)
+        for p in range(5):
+            np.add.at(Atb, Ia[:, p], Cw[:, p] * bb * w)
+            for q in range(5):
+                np.add.at(AtA, (Ia[:, p], Ia[:, q]), Cw[:, p] * Cw[:, q])
+        AtA[np.diag_indices(nv)] += 1e-9
+        return np.linalg.solve(AtA, Atb)
+
+    wl = np.full(len(lis), lam)
+    sol = resout(wl)
+    # plis : un pli est une droite qui traverse la feuille. La cassure se lit donc sur toute une rangée de la
+    # grille (pli horizontal : différences secondes le long de y) ou toute une colonne (pli vertical : le long
+    # de x) ; seules ces rangées / colonnes sont relâchées, jamais un nœud isolé (sinon la correction suit le
+    # bruit des lettres et les mots sautillent)
+    # repère de chaque équation de lissage : sens (0 : le long de x, 1 : le long de y) et rang (colonne ou rangée)
+    sens = np.concatenate([np.zeros(ny * (nx - 2), int), np.ones(nx * (ny - 2), int)] * 2)
+    rang = np.concatenate([(np.arange(ny * (nx - 2)) % (nx - 2)) + 1, np.arange(nx * (ny - 2)) // nx + 1] * 2)
+    for _ in range(plis):
+        r = np.abs((sol[lis] * lis_c).sum(1))
+        wl = np.full(len(lis), lam)
+        for d, n in ((0, nx), (1, ny)):
+            m = sens == d
+            prof = np.array([np.median(r[m & (rang == q)]) if (m & (rang == q)).any() else 0 for q in range(n)])
+            s = max(np.median(prof[1:-1]) * 1.4826, 0.02)
+            relache = lam / np.sqrt(1 + (prof / (4 * s)) ** 2)
+            wl[m] = relache[rang[m]]
+        sol = resout(wl)
     F = sol[:N].reshape(ny, nx); Gd = sol[N:2 * N].reshape(ny, nx)
     return F, Gd, len(G)
 
